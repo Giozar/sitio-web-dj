@@ -22,3 +22,55 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# AI coding agents / assistants — context, rules and lock files (not project source)
+
+# Claude Code (Anthropic)
+.claude/
+.agents/
+skills-lock.json
+
+# Cursor
+.cursor/
+.cursorignore
+.cursorrules
+
+# Windsurf (Codeium)
+.windsurf/
+.windsurfrules
+
+# Codex (OpenAI)
+.codex/
+codex.md
+
+# Aider
+.aider*
+.aiderignore
+
+# Continue
+.continue/
+
+# Cody (Sourcegraph)
+.cody/
+
+# Devin (Cognition)
+.devin/
+
+# Bolt / StackBlitz
+.bolt/
+
+# v0 (Vercel)
+.v0/
+
+# Lovable
+.lovable/
+
+# Zed AI
+.zed/
+
+# Generic agent rules / instructions files
+.cursorrules
+.windsurfrules
+AGENTS.md
+agent.md
+agents.md
