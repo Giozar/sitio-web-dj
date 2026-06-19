@@ -79,8 +79,8 @@ export const strings = {
       title: 'No producimos eventos. Creamos experiencias.',
       desc: 'En Sonido DJ combinamos tecnología, música, iluminación y creatividad para transformar cada celebración en una experiencia memorable. Adaptamos cada producción a la personalidad, el estilo y las necesidades de cada cliente.',
       stats: [
-        { value: 500, suffix: '+', label: 'Eventos producidos' },
-        { value: 10, suffix: '+', label: 'Años de experiencia' },
+        { value: 50, suffix: '+', label: 'Eventos producidos' },
+        { value: 40, suffix: 'min', label: 'Dron para grabar' },
         { value: 98, suffix: '%', label: 'Clientes satisfechos' },
         { value: 7, suffix: '', label: 'Servicios disponibles' },
       ],

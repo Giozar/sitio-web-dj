@@ -30,10 +30,22 @@ function initHomeAnimations() {
     (context) => {
       const { reduceMotion } = context.conditions;
       const navbar = document.getElementById('navbar');
+      const fabWhatsapp = document.getElementById('floating-whatsapp');
 
-      // Always show navbar with reduced motion
+      // Reduced motion: everything visible from the start. Still hide the
+      // floating WhatsApp once the contact section (with the inline button)
+      // is reached, so the two never show at once.
       if (reduceMotion) {
         if (navbar) navbar.classList.add('is-visible', 'is-opaque');
+        if (fabWhatsapp) {
+          fabWhatsapp.classList.add('is-visible');
+          ScrollTrigger.create({
+            trigger: '#contacto',
+            start: 'top 75%',
+            onEnter: () => fabWhatsapp.classList.add('is-hidden'),
+            onLeaveBack: () => fabWhatsapp.classList.remove('is-hidden'),
+          });
+        }
         return;
       }
 
@@ -100,13 +112,10 @@ function initHomeAnimations() {
           scrub: 1.2,
           // Per gsap-scrolltrigger: use onUpdate for progress-based UI changes
           onUpdate: (self) => {
-            if (!navbar) return;
-            // Navbar appears at 85% progress (brand scene)
-            if (self.progress >= 0.85) {
-              navbar.classList.add('is-visible');
-            } else {
-              navbar.classList.remove('is-visible');
-            }
+            // Navbar + floating WhatsApp appear together at the brand scene (85%)
+            const revealed = self.progress >= 0.85;
+            if (navbar) navbar.classList.toggle('is-visible', revealed);
+            if (fabWhatsapp) fabWhatsapp.classList.toggle('is-visible', revealed);
 
             // s7 pointer events
             if (s7Content) {
@@ -242,6 +251,17 @@ function initHomeAnimations() {
           }
         },
       });
+
+      // ── Floating WhatsApp: hide at the contact section so only the
+      //    inline "Escríbenos por WhatsApp" button shows at the end ──
+      if (fabWhatsapp) {
+        ScrollTrigger.create({
+          trigger: '#contacto',
+          start: 'top 75%',
+          onEnter: () => fabWhatsapp.classList.add('is-hidden'),
+          onLeaveBack: () => fabWhatsapp.classList.remove('is-hidden'),
+        });
+      }
 
       // Per gsap-scrolltrigger: use ScrollTrigger.batch() for reveal-on-enter elements
       ScrollTrigger.batch('.reveal-on-enter', {
