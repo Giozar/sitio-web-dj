@@ -1,0 +1,53 @@
+---
+interface Props {
+  value: number;
+  suffix: string;
+  label: string;
+}
+
+const { value, suffix, label } = Astro.props;
+---
+
+<div class="stat" data-count={value} data-suffix={suffix}>
+  <span class="stat__number" aria-live="polite">
+    <span class="stat__value">0</span><span class="stat__suffix">{suffix}</span>
+  </span>
+  <span class="stat__label">{label}</span>
+</div>
+
+<style>
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.stat__number {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  color: var(--color-white);
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  line-height: 1;
+}
+
+.stat__suffix {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 0.7em;
+}
+
+.stat__label {
+  font-size: var(--text-sm);
+  color: var(--color-white-70);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+</style>

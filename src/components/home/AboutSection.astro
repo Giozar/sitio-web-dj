@@ -1,0 +1,116 @@
+---
+import Stat from '../ui/Stat.astro';
+import type { Lang } from '../../i18n/strings';
+import { getStrings } from '../../i18n/strings';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const t = getStrings(lang);
+const a = t.about;
+---
+
+<section id="nosotros" class="about-section section">
+  <div class="about-section__bg" aria-hidden="true">
+    <div class="about-section__glow about-section__glow--1"></div>
+    <div class="about-section__glow about-section__glow--2"></div>
+  </div>
+
+  <div class="container about-section__inner">
+    <div class="about-section__content reveal-on-enter">
+      <span class="section-label">{a.sectionLabel}</span>
+      <h2 class="section-title about-section__title">{a.title}</h2>
+      <div class="divider-glow"></div>
+      <p class="section-desc">{a.desc}</p>
+    </div>
+
+    <div class="about-section__stats reveal-on-enter">
+      {a.stats.map((stat) => (
+        <Stat value={stat.value} suffix={stat.suffix} label={stat.label} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.about-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-black-rich);
+}
+
+.about-section__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.about-section__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.about-section__glow--1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(123, 0, 224, 0.15) 0%, transparent 70%);
+  top: -100px;
+  left: -100px;
+  animation: glow-pulse 6s ease-in-out infinite;
+}
+
+.about-section__glow--2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(196, 0, 176, 0.1) 0%, transparent 70%);
+  bottom: -80px;
+  right: -80px;
+  animation: glow-pulse 8s ease-in-out infinite reverse;
+}
+
+.about-section__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.about-section__title {
+  font-size: var(--text-4xl);
+  line-height: 1.1;
+}
+
+.about-section__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-10);
+  background: var(--gradient-card);
+  border: var(--border-glass);
+  border-radius: var(--radius-xl);
+  padding: var(--space-10);
+}
+
+@media (max-width: 900px) {
+  .about-section__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  .about-section__stats {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+    padding: var(--space-8);
+  }
+}
+
+@media (max-width: 600px) {
+  .about-section__stats {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+}
+</style>

@@ -1,0 +1,141 @@
+---
+import '../styles/global.css';
+import '../styles/animations.css';
+import { ClientRouter } from 'astro:transitions';
+import type { Lang } from '../i18n/strings';
+import { getStrings } from '../i18n/strings';
+
+interface Props {
+  lang?: Lang;
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  lang = 'es',
+  title,
+  description,
+  ogImage = '/assets/images/prototipo.png',
+} = Astro.props;
+
+const t = getStrings(lang);
+const pageTitle = title ?? t.seo.title;
+const pageDesc = description ?? t.seo.description;
+const canonical = Astro.url.href;
+const skipLabel = lang === 'es' ? 'Ir al contenido principal' : 'Skip to main content';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO -->
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow" />
+
+    <!-- hreflang (international SEO per seo skill) -->
+    <link rel="alternate" hreflang="es" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.seo.ogTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_MX' : 'en_US'} />
+    <meta property="og:site_name" content="Sonido DJ" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.seo.ogTitle} />
+    <meta name="twitter:description" content={pageDesc} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- Theme color -->
+    <meta name="theme-color" content="#030007" />
+
+    <!-- Preload critical hero assets (performance: no lazy load on these) -->
+    <link rel="preload" as="image" href="/assets/images/background.png" />
+    <link rel="preload" as="image" href="/assets/images/entrada.png" />
+
+    <!-- LocalBusiness schema — fill url/telephone when domain is known -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Sonido DJ",
+        "description": "Producción de eventos profesionales: sonido, iluminación, DJ, pantallas LED, video y efectos especiales para quinceañeras, bodas, fiestas privadas y eventos corporativos.",
+        "url": "https://sonidodj.mx",
+        "telephone": "",
+        "image": "/assets/images/prototipo.png",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "MX"
+        },
+        "sameAs": [],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios de producción de eventos",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sonido profesional y DJ" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Iluminación de eventos" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pantallas LED y video" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Efectos especiales" } }
+          ]
+        }
+      }
+    </script>
+
+    <ClientRouter />
+  </head>
+  <body>
+    <!-- Skip link — accessibility: keyboard users bypass nav (WCAG 2.4.1) -->
+    <a href="#main-content" class="skip-link">{skipLabel}</a>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+/* Skip link (accessibility skill: WCAG 2.4.1) */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.75em 1.5em;
+  background: var(--color-purple-electric);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Scroll margin for sections — prevents sticky navbar from covering focused/targeted elements */
+#inicio,
+#servicios,
+#nosotros,
+#paquetes,
+#contacto {
+  scroll-margin-top: var(--nav-height);
+}
+</style>

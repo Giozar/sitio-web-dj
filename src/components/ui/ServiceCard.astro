@@ -1,0 +1,87 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  icon: string;
+  title: string;
+  desc: string;
+}
+
+const { icon, title, desc } = Astro.props;
+---
+
+<article class="service-card">
+  <div class="service-card__icon">
+    <Icon name={icon} size={28} />
+  </div>
+  <h3 class="service-card__title">{title}</h3>
+  <p class="service-card__desc">{desc}</p>
+</article>
+
+<style>
+.service-card {
+  background: var(--gradient-card);
+  border: var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition: border-color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-glass);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+}
+
+.service-card:hover {
+  border-color: rgba(155, 48, 255, 0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(123, 0, 224, 0.2);
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-card__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: rgba(123, 0, 224, 0.15);
+  border: 1px solid rgba(123, 0, 224, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-purple-mid);
+  transition: background var(--transition-base), box-shadow var(--transition-base);
+}
+
+.service-card:hover .service-card__icon {
+  background: rgba(123, 0, 224, 0.25);
+  box-shadow: var(--glow-purple);
+}
+
+.service-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-white);
+  margin: 0;
+}
+
+.service-card__desc {
+  font-size: var(--text-sm);
+  color: var(--color-white-70);
+  line-height: 1.65;
+  margin: 0;
+}
+</style>

@@ -1,11 +1,28 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+import IntroExperience from '../components/home/IntroExperience.astro';
+import ServicesSection from '../components/home/ServicesSection.astro';
+import AboutSection from '../components/home/AboutSection.astro';
+import PackagesSection from '../components/home/PackagesSection.astro';
+import ContactSection from '../components/home/ContactSection.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const lang = 'es';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<MainLayout lang={lang}>
+  <Navbar lang={lang} />
+  <main id="main-content">
+    <IntroExperience lang={lang} />
+    <ServicesSection lang={lang} />
+    <AboutSection lang={lang} />
+    <PackagesSection lang={lang} />
+    <ContactSection lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</MainLayout>
+
+<script>
+  import '../scripts/homeAnimations.js';
+</script>

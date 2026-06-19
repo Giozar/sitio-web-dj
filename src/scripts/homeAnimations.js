@@ -1,0 +1,307 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+// Global defaults per gsap-core skill
+gsap.defaults({ ease: 'power2.out' });
+
+let ctx = null; // gsap.context() for proper cleanup
+
+function killAnimations() {
+  if (ctx) {
+    ctx.revert();
+    ctx = null;
+  }
+  ScrollTrigger.getAll().forEach(st => st.kill());
+}
+
+function initHomeAnimations() {
+  // Per gsap-core skill: use gsap.matchMedia() for prefers-reduced-motion
+  const mm = gsap.matchMedia();
+
+  mm.add(
+    {
+      reduceMotion: '(prefers-reduced-motion: reduce)',
+      noReduceMotion: '(prefers-reduced-motion: no-preference)',
+      isMobile: '(max-width: 768px)',
+      isDesktop: '(min-width: 769px)',
+    },
+    (context) => {
+      const { reduceMotion } = context.conditions;
+      const navbar = document.getElementById('navbar');
+
+      // Always show navbar with reduced motion
+      if (reduceMotion) {
+        if (navbar) navbar.classList.add('is-visible', 'is-opaque');
+        return;
+      }
+
+      // ── Elements ─────────────────────────────────────────
+      const experience = document.querySelector('.scroll-experience');
+      if (!experience) return;
+
+      const bgImgWrapper = experience.querySelector('.scene-background');
+      const entrance     = experience.querySelector('.scene--entrance');
+      const s1Content    = experience.querySelector('#scene-content-s1');
+      const s2Content    = experience.querySelector('#scene-content-s2');
+      const s3People     = experience.querySelector('#scene-people-s3');
+      const s3Content    = experience.querySelector('#scene-content-s3');
+      const s4People     = experience.querySelector('#scene-people-s4');
+      const s4Content    = experience.querySelector('#scene-content-s4');
+      const s5People     = experience.querySelector('#scene-people-s5');
+      const s5Content    = experience.querySelector('#scene-content-s5');
+      const s6People     = experience.querySelector('#scene-people-s6');
+      const s6Content    = experience.querySelector('#scene-content-s6');
+      const s7Content    = experience.querySelector('#scene-content-s7');
+
+      if (!entrance) return;
+
+      // ── Initial states (use autoAlpha per gsap-core skill) ──
+      gsap.set(entrance, { scale: 1, autoAlpha: 1, filter: 'blur(0px) brightness(1)' });
+      gsap.set(bgImgWrapper, { scale: 1.05 });
+      gsap.set(s1Content, { autoAlpha: 1 });
+      // Use autoAlpha instead of opacity — sets visibility:hidden at 0, prevents ghost clicks
+      gsap.set([s2Content, s3Content, s4Content, s5Content, s6Content, s7Content], { autoAlpha: 0 });
+      gsap.set([s3People, s4People, s5People, s6People], { autoAlpha: 0 });
+
+      // ── Floating loops on people (GPU transforms only) ────
+      // Per gsap-performance: animate transform only, reuse animations
+      const peopleImgs = [
+        experience.querySelector('#scene-people-s3 img'),
+        experience.querySelector('#scene-people-s4 img'),
+        experience.querySelector('#scene-people-s5 img'),
+        experience.querySelector('#scene-people-s6 img'),
+      ];
+      peopleImgs.forEach((img, i) => {
+        if (!img) return;
+        gsap.to(img, {
+          y: -10,
+          duration: 2.5 + i * 0.3,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1,
+          delay: i * 0.4,
+        });
+      });
+
+      // ── Main scrub timeline ───────────────────────────────
+      // Per gsap-scrolltrigger: ScrollTrigger on the TIMELINE, not on child tweens
+      const unit = 1 / 7;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#inicio',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 1.2,
+          // Per gsap-scrolltrigger: use onUpdate for progress-based UI changes
+          onUpdate: (self) => {
+            if (!navbar) return;
+            // Navbar appears at 85% progress (brand scene)
+            if (self.progress >= 0.85) {
+              navbar.classList.add('is-visible');
+            } else {
+              navbar.classList.remove('is-visible');
+            }
+
+            // s7 pointer events
+            if (s7Content) {
+              s7Content.classList.toggle('is-visible', self.progress >= 0.87);
+            }
+          },
+        },
+      });
+
+      // ── Scene 1 → 2: Approach entrance ───────────────────
+      tl.addLabel('entrance', 0)
+        // Entrance zoom — use x/y/scale/autoAlpha per performance skill
+        .to(entrance, {
+          scale: 3.5,
+          autoAlpha: 0,
+          filter: 'blur(8px) brightness(2)',
+          ease: 'power2.in',
+          duration: unit,
+        }, 'entrance')
+        .to(bgImgWrapper, {
+          scale: 1.1,
+          ease: 'none',
+          duration: unit,
+        }, 'entrance')
+        .to(s1Content, {
+          autoAlpha: 0,
+          y: -30,
+          ease: 'power2.in',
+          duration: unit * 0.6,
+        }, 'entrance')
+
+      // ── Scene 2: Welcome ──────────────────────────────────
+      .addLabel('welcome', unit * 1)
+        .fromTo(s2Content,
+          { autoAlpha: 0, y: 40 },
+          { autoAlpha: 1, y: 0, duration: unit * 0.5 },
+          'welcome'
+        )
+        .to(s2Content, {
+          autoAlpha: 0,
+          y: -30,
+          ease: 'power2.in',
+          duration: unit * 0.35,
+        }, `welcome+=${unit * 0.75}`)
+
+      // ── Scene 3: Private party ─────────────────────────────
+      .addLabel('private-party', unit * 2)
+        .fromTo(s3People,
+          { autoAlpha: 0, x: 60, scale: 0.95 },
+          { autoAlpha: 1, x: 0, scale: 1, duration: unit * 0.45 },
+          'private-party'
+        )
+        .fromTo(s3Content,
+          { autoAlpha: 0, x: -40 },
+          { autoAlpha: 1, x: 0, duration: unit * 0.45 },
+          `private-party+=${unit * 0.08}`
+        )
+        .to([s3People, s3Content], {
+          autoAlpha: 0, duration: unit * 0.3, ease: 'power2.in',
+        }, `private-party+=${unit * 0.78}`)
+
+      // ── Scene 4: Quinceañera ───────────────────────────────
+      .addLabel('quinceanera', unit * 3)
+        .fromTo(s4People,
+          { autoAlpha: 0, y: 40, scale: 0.96 },
+          { autoAlpha: 1, y: 0, scale: 1, duration: unit * 0.45 },
+          'quinceanera'
+        )
+        .fromTo(s4Content,
+          { autoAlpha: 0, x: 40 },
+          { autoAlpha: 1, x: 0, duration: unit * 0.45 },
+          `quinceanera+=${unit * 0.08}`
+        )
+        .to([s4People, s4Content], {
+          autoAlpha: 0, duration: unit * 0.3, ease: 'power2.in',
+        }, `quinceanera+=${unit * 0.78}`)
+
+      // ── Scene 5: Wedding ───────────────────────────────────
+      .addLabel('wedding', unit * 4)
+        .fromTo(s5People,
+          { autoAlpha: 0, x: -50, scale: 0.97 },
+          { autoAlpha: 1, x: 0, scale: 1, duration: unit * 0.45 },
+          'wedding'
+        )
+        .fromTo(s5Content,
+          { autoAlpha: 0, x: -30 },
+          { autoAlpha: 1, x: 0, duration: unit * 0.45 },
+          `wedding+=${unit * 0.08}`
+        )
+        .to([s5People, s5Content], {
+          autoAlpha: 0, duration: unit * 0.3, ease: 'power2.in',
+        }, `wedding+=${unit * 0.78}`)
+
+      // ── Scene 6: Corporate ────────────────────────────────
+      .addLabel('corporate', unit * 5)
+        .fromTo(s6People,
+          { autoAlpha: 0, scale: 0.9, x: 50 },
+          { autoAlpha: 1, scale: 1, x: 0, duration: unit * 0.45 },
+          'corporate'
+        )
+        .fromTo(s6Content,
+          { autoAlpha: 0, y: -20 },
+          { autoAlpha: 1, y: 0, duration: unit * 0.45 },
+          `corporate+=${unit * 0.08}`
+        )
+        .to([s6People, s6Content], {
+          autoAlpha: 0, duration: unit * 0.3, ease: 'power2.in',
+        }, `corporate+=${unit * 0.78}`)
+
+      // ── Scene 7: Brand reveal ─────────────────────────────
+      .addLabel('brand', unit * 6)
+        .fromTo(s7Content,
+          { autoAlpha: 0, scale: 0.97 },
+          { autoAlpha: 1, scale: 1, duration: unit * 0.8 },
+          'brand'
+        );
+
+      // ── Navbar: more opaque after scrolling past hero ─────
+      ScrollTrigger.create({
+        trigger: '#servicios',
+        start: 'top 85%',
+        onEnter: () => navbar?.classList.add('is-opaque'),
+        onLeaveBack: () => {
+          if (navbar?.classList.contains('is-visible')) {
+            navbar.classList.remove('is-opaque');
+          }
+        },
+      });
+
+      // Per gsap-scrolltrigger: use ScrollTrigger.batch() for reveal-on-enter elements
+      ScrollTrigger.batch('.reveal-on-enter', {
+        start: 'top 88%',
+        once: false,
+        onEnter: (elements) => {
+          gsap.to(elements, {
+            autoAlpha: 1,
+            y: 0,
+            stagger: 0.08,
+            duration: 0.8,
+          });
+        },
+      });
+      // Set initial state for batch targets
+      gsap.set('.reveal-on-enter', { autoAlpha: 0, y: 32 });
+
+      // ── Animated counters (enter-viewport once) ────────────
+      const stats = document.querySelectorAll('.stat[data-count]');
+      stats.forEach((stat) => {
+        const target = parseInt(stat.getAttribute('data-count') || '0', 10);
+        const valueEl = stat.querySelector('.stat__value');
+        if (!valueEl) return;
+
+        ScrollTrigger.create({
+          trigger: stat,
+          start: 'top 82%',
+          once: true,
+          onEnter: () => {
+            gsap.to({ val: 0 }, {
+              val: target,
+              duration: 2,
+              ease: 'power2.out',
+              onUpdate: function () {
+                valueEl.textContent = Math.round(this.targets()[0].val).toString();
+              },
+              onComplete: function () {
+                valueEl.textContent = target.toString();
+              },
+            });
+          },
+        });
+      });
+
+      // Cleanup function returned to matchMedia (called automatically on revert)
+      return () => {
+        ScrollTrigger.getAll().forEach(st => st.kill());
+      };
+    }
+  );
+
+  // Store matchMedia instance for cleanup
+  return mm;
+}
+
+let mmInstance = null;
+
+// Astro View Transitions lifecycle
+document.addEventListener('astro:page-load', () => {
+  if (mmInstance) mmInstance.revert();
+  mmInstance = initHomeAnimations();
+});
+
+document.addEventListener('astro:before-swap', () => {
+  if (mmInstance) {
+    mmInstance.revert();
+    mmInstance = null;
+  }
+  ScrollTrigger.getAll().forEach(st => st.kill());
+});
+
+// Initial load (non-SPA)
+mmInstance = initHomeAnimations();

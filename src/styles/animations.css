@@ -1,0 +1,113 @@
+/* Floating animation for scene people */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Gentle float variant */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(-0.3deg); }
+  50% { transform: translateY(-8px) rotate(0.3deg); }
+}
+
+/* Particle drift upward */
+@keyframes drift-up {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-120vh) translateX(var(--drift-x, 30px)) scale(0.4); opacity: 0; }
+}
+
+/* Particle sparkle */
+@keyframes sparkle {
+  0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  40%, 60% { transform: scale(1) rotate(180deg); opacity: 1; }
+}
+
+/* Glow pulse */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.5; filter: blur(20px); }
+  50% { opacity: 1; filter: blur(10px); }
+}
+
+/* Neon flicker (subtle) */
+@keyframes flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.85; }
+  97% { opacity: 1; }
+  98% { opacity: 0.9; }
+}
+
+/* Smoke drift */
+@keyframes smoke {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.3; }
+  100% { transform: translateY(-60px) translateX(20px) scale(2.5); opacity: 0; }
+}
+
+/* Text masked reveal - horizontal wipe */
+@keyframes reveal-right {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0% 0 0); }
+}
+
+/* Fade up */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Counter count up handled via JS, just ensure transition */
+.stat-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Particle elements */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: drift-up var(--duration, 8s) var(--delay, 0s) infinite ease-in-out;
+}
+
+/* Scene overlay animated smoke */
+.smoke-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(123,0,224,0.15) 0%, transparent 70%);
+  pointer-events: none;
+  animation: smoke var(--duration, 6s) var(--delay, 0s) infinite ease-out;
+}
+
+/* Scroll-animated reveals — GSAP sets initial opacity/visibility via autoAlpha.
+   The .visible class is a CSS fallback for no-JS or reduced-motion contexts. */
+.reveal-on-enter.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .particle,
+  .smoke-particle {
+    display: none;
+  }
+
+  .reveal-on-enter {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

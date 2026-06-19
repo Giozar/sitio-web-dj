@@ -1,0 +1,112 @@
+:root {
+  /* Colors */
+  --color-black: #030007;
+  --color-black-rich: #07000f;
+  --color-violet-deep: #0d0019;
+  --color-violet-dark: #1a0030;
+  --color-violet: #3d0070;
+  --color-purple-electric: #7b00e0;
+  --color-purple-mid: #9b30ff;
+  --color-magenta: #c400b0;
+  --color-pink-neon: #ff00c8;
+  --color-pink-soft: #ff6bd6;
+  --color-blue-deep: #000d3d;
+  --color-blue-electric: #004fff;
+  --color-blue-neon: #00c3ff;
+  --color-candle: #ffd580;
+  --color-candle-warm: #ffb347;
+  --color-white: #ffffff;
+  --color-white-90: rgba(255, 255, 255, 0.9);
+  --color-white-70: rgba(255, 255, 255, 0.7);
+  --color-white-40: rgba(255, 255, 255, 0.4);
+  --color-white-15: rgba(255, 255, 255, 0.15);
+  --color-white-08: rgba(255, 255, 255, 0.08);
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, var(--color-purple-electric), var(--color-pink-neon));
+  --gradient-dark-overlay: linear-gradient(to bottom, rgba(3,0,7,0.55) 0%, rgba(3,0,7,0.25) 40%, rgba(3,0,7,0.7) 100%);
+  --gradient-scene-overlay: linear-gradient(to bottom, rgba(3,0,7,0.3) 0%, transparent 30%, rgba(3,0,7,0.5) 100%);
+  --gradient-section: linear-gradient(180deg, var(--color-black) 0%, var(--color-violet-deep) 50%, var(--color-black) 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.03) 100%);
+  --gradient-card: linear-gradient(145deg, rgba(61,0,112,0.25) 0%, rgba(3,0,7,0.5) 100%);
+
+  /* Glass surface */
+  --glass-bg: rgba(3, 0, 7, 0.55);
+  --glass-border: rgba(155, 48, 255, 0.2);
+  --glass-blur: blur(16px);
+  --glass-blur-sm: blur(8px);
+
+  /* Glows */
+  --glow-purple: 0 0 30px rgba(123, 0, 224, 0.5), 0 0 60px rgba(123, 0, 224, 0.25);
+  --glow-pink: 0 0 30px rgba(255, 0, 200, 0.45), 0 0 60px rgba(255, 0, 200, 0.2);
+  --glow-blue: 0 0 30px rgba(0, 195, 255, 0.4), 0 0 60px rgba(0, 195, 255, 0.15);
+  --glow-candle: 0 0 20px rgba(255, 179, 71, 0.4), 0 0 40px rgba(255, 213, 128, 0.2);
+  --glow-text: 0 0 20px rgba(196, 0, 176, 0.6);
+
+  /* Typography */
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+
+  --text-xs: clamp(0.7rem, 1vw, 0.75rem);
+  --text-sm: clamp(0.8rem, 1.2vw, 0.875rem);
+  --text-base: clamp(0.9rem, 1.4vw, 1rem);
+  --text-md: clamp(1rem, 1.5vw, 1.125rem);
+  --text-lg: clamp(1.1rem, 2vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 2.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 3vw, 2rem);
+  --text-3xl: clamp(1.75rem, 4vw, 2.5rem);
+  --text-4xl: clamp(2rem, 5vw, 3.5rem);
+  --text-5xl: clamp(2.5rem, 7vw, 5rem);
+  --text-6xl: clamp(3rem, 9vw, 7rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Layout */
+  --container-max: 1280px;
+  --section-padding: clamp(4rem, 8vw, 8rem);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Borders */
+  --border-glass: 1px solid var(--glass-border);
+  --border-glow: 1px solid rgba(155, 48, 255, 0.4);
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-expo: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-cinematic: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: 0.2s var(--ease-out-expo);
+  --transition-base: 0.4s var(--ease-out-expo);
+  --transition-slow: 0.8s var(--ease-out-expo);
+
+  /* Z-index layers */
+  --z-background: 0;
+  --z-scene: 1;
+  --z-people: 2;
+  --z-particles: 3;
+  --z-content: 4;
+  --z-overlay: 5;
+  --z-nav: 100;
+  --z-modal: 200;
+
+  /* Navbar */
+  --nav-height: 72px;
+}

@@ -1,0 +1,649 @@
+---
+import type { Lang } from '../../i18n/strings';
+import { getStrings } from '../../i18n/strings';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const t = getStrings(lang);
+const s = t.scene;
+---
+
+<section id="inicio" class="scroll-experience" aria-label="Introducción cinematográfica">
+  <div class="scroll-experience__sticky">
+
+    <!-- Hall background -->
+    <div class="scene-background" aria-hidden="true">
+      <img
+        src="/assets/images/background.png"
+        alt=""
+        class="scene-bg-img"
+        width="1672"
+        height="941"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="scene-bg-overlay"></div>
+    </div>
+
+    <!-- Particles / atmosphere -->
+    <div class="scene-particles" aria-hidden="true">
+      {Array.from({ length: 18 }).map((_, i) => (
+        <span
+          class="particle"
+          style={`
+            left: ${(i * 5.7 + 7) % 100}%;
+            bottom: ${(i * 11 + 5) % 60}%;
+            width: ${3 + (i % 4)}px;
+            height: ${3 + (i % 4)}px;
+            background: ${i % 3 === 0 ? 'rgba(155,48,255,0.7)' : i % 3 === 1 ? 'rgba(255,0,200,0.6)' : 'rgba(255,213,128,0.5)'};
+            --duration: ${6 + (i % 7)}s;
+            --delay: ${(i * 0.55) % 5}s;
+            --drift-x: ${i % 2 === 0 ? '' : '-'}${10 + (i * 13) % 40}px;
+          `}
+        />
+      ))}
+      <div class="smoke-layer" aria-hidden="true">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <span
+            class="smoke-particle"
+            style={`
+              left: ${20 + i * 20}%;
+              bottom: 0;
+              width: ${120 + i * 40}px;
+              height: ${80 + i * 20}px;
+              --duration: ${8 + i * 2}s;
+              --delay: ${i * 1.5}s;
+            `}
+          />
+        ))}
+      </div>
+    </div>
+
+    <!-- Scene 1: Entrance -->
+    <div class="scene scene--entrance" id="scene-entrance" aria-hidden="true">
+      <img
+        src="/assets/images/entrada.png"
+        alt="Entrada decorada al evento"
+        class="scene-entrance-img"
+        width="1536"
+        height="1024"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="scene-entrance-glow" aria-hidden="true"></div>
+    </div>
+
+    <!-- Scene 1: Content -->
+    <div class="scene-content scene-content--s1" id="scene-content-s1">
+      <p class="scene-tag scene-tag--scroll">{s.s1.sub}</p>
+      <h1 class="scene-headline scene-headline--s1">{s.s1.tagline}</h1>
+    </div>
+
+    <!-- Scene 2: Welcome text -->
+    <div class="scene-content scene-content--s2" id="scene-content-s2" aria-live="polite">
+      <h2 class="scene-headline scene-headline--welcome">{s.s2.headline}</h2>
+      <p class="scene-subline">{s.s2.sub}</p>
+    </div>
+
+    <!-- Scene 3: Private party -->
+    <div class="scene scene--people" id="scene-people-s3" aria-hidden="true">
+      <img
+        src="/assets/images/personas-bailando.png"
+        alt="Pareja bailando en celebración privada"
+        class="scene-people-img scene-people-img--s3"
+        width="1122"
+        height="1402"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="scene-content scene-content--s3" id="scene-content-s3">
+      <span class="scene-tag">{s.s3.tag}</span>
+      <h2 class="scene-headline">{s.s3.headline}</h2>
+      <p class="scene-subline">{s.s3.sub}</p>
+    </div>
+
+    <!-- Scene 4: Quinceañera -->
+    <div class="scene scene--people" id="scene-people-s4" aria-hidden="true">
+      <img
+        src="/assets/images/personas-quinceanera.png"
+        alt="Quinceañera con chambelanes"
+        class="scene-people-img scene-people-img--s4"
+        width="1448"
+        height="1086"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="scene-sparkle-ring" aria-hidden="true"></div>
+    </div>
+    <div class="scene-content scene-content--s4" id="scene-content-s4">
+      <span class="scene-tag scene-tag--pink">{s.s4.tag}</span>
+      <h2 class="scene-headline">{s.s4.headline}</h2>
+      <p class="scene-subline">{s.s4.sub}</p>
+    </div>
+
+    <!-- Scene 5: Wedding -->
+    <div class="scene scene--people" id="scene-people-s5" aria-hidden="true">
+      <img
+        src="/assets/images/personas-boda.png"
+        alt="Novios bailando con invitados"
+        class="scene-people-img scene-people-img--s5"
+        width="1448"
+        height="1086"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="scene-content scene-content--s5" id="scene-content-s5">
+      <span class="scene-tag scene-tag--warm">{s.s5.tag}</span>
+      <h2 class="scene-headline">{s.s5.headline}</h2>
+      <p class="scene-subline">{s.s5.sub}</p>
+    </div>
+
+    <!-- Scene 6: Corporate -->
+    <div class="scene scene--people" id="scene-people-s6" aria-hidden="true">
+      <img
+        src="/assets/images/personas-empresa.png"
+        alt="Empleados celebrando evento corporativo"
+        class="scene-people-img scene-people-img--s6"
+        width="1672"
+        height="941"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="scene-content scene-content--s6" id="scene-content-s6">
+      <span class="scene-tag scene-tag--blue">{s.s6.tag}</span>
+      <h2 class="scene-headline">{s.s6.headline}</h2>
+      <p class="scene-subline">{s.s6.sub}</p>
+    </div>
+
+    <!-- Scene 7: Brand reveal -->
+    <div class="scene-content scene-content--s7" id="scene-content-s7">
+      <div class="brand-reveal">
+        <div class="brand-wordmark" aria-label="Sonido DJ">
+          <span class="brand-wordmark__text">Sonido DJ</span>
+          <span class="brand-wordmark__glow" aria-hidden="true">Sonido DJ</span>
+        </div>
+        <p class="scene-headline scene-headline--tagline">{s.s7.headline}</p>
+        <div class="brand-ctas">
+          <Button variant="primary" href="#contacto">{s.s7.ctaPrimary}</Button>
+          <Button variant="secondary" href="#servicios">{s.s7.ctaSecondary}</Button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.scroll-experience__sticky -->
+
+  <!-- Reduced motion fallback -->
+  <div class="reduced-motion-content" aria-label="Contenido de bienvenida">
+    <img src="/assets/images/background.png" alt="Salón de eventos con iluminación neon" class="rm-bg" width="1672" height="941" />
+    <div class="rm-content">
+      <h1>{s.s1.tagline}</h1>
+      <p>{s.s2.sub}</p>
+      <div class="brand-ctas">
+        <Button variant="primary" href="#contacto">{s.s7.ctaPrimary}</Button>
+        <Button variant="secondary" href="#servicios">{s.s7.ctaSecondary}</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ── Scroll container ─────────────────────────────── */
+.scroll-experience {
+  position: relative;
+  height: 700vh;
+}
+
+.scroll-experience__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Background hall ──────────────────────────────── */
+.scene-background {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-background);
+  will-change: transform;
+}
+
+.scene-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.scene-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-dark-overlay);
+}
+
+/* ── Particles ─────────────────────────────────────── */
+.scene-particles {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-particles);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.smoke-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Entrance ─────────────────────────────────────── */
+.scene--entrance {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-scene);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity, filter;
+}
+
+.scene-entrance-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  max-height: 100vh;
+  filter: drop-shadow(0 0 40px rgba(155, 48, 255, 0.5));
+}
+
+.scene-entrance-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 60%, rgba(123, 0, 224, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── People scenes ─────────────────────────────────── */
+.scene--people {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-people);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  /* autoAlpha: start invisible and non-interactive */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.scene-people-img {
+  object-fit: contain;
+  object-position: center bottom;
+  max-height: 80vh;
+  width: auto;
+  max-width: 60%;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+}
+
+/* Per-scene positioning */
+.scene-people-img--s3 {
+  max-width: 35%;
+  margin-right: 10%;
+}
+
+.scene-people-img--s4 {
+  max-width: 55%;
+}
+
+.scene-people-img--s5 {
+  max-width: 65%;
+  /* boda — mix-blend helps if bg isn't fully transparent */
+  mix-blend-mode: screen;
+}
+
+.scene-people-img--s6 {
+  max-width: 80%;
+}
+
+.scene-sparkle-ring {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 0, 200, 0.15) 0%, transparent 70%);
+  animation: glow-pulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Scene content (text) ─────────────────────────── */
+.scene-content {
+  position: absolute;
+  z-index: var(--z-content);
+  pointer-events: none;
+  /* autoAlpha: GSAP sets opacity + visibility together; start hidden */
+  opacity: 0;
+  visibility: hidden;
+  /* will-change only on actively animating elements — applied by JS */
+}
+
+/* S1 — center hero text (starts visible, GSAP overrides others) */
+.scene-content--s1 {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 15vh;
+  text-align: center;
+  opacity: 1;
+  visibility: visible;
+}
+
+.scene-tag {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-purple-mid);
+  margin-bottom: var(--space-4);
+  display: block;
+}
+
+.scene-tag--scroll {
+  color: var(--color-white-40);
+  animation: flicker 4s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.scene-tag--pink { color: var(--color-pink-neon); }
+.scene-tag--warm { color: var(--color-candle); }
+.scene-tag--blue { color: var(--color-blue-neon); }
+
+.scene-headline {
+  font-family: var(--font-display);
+  font-size: var(--text-5xl);
+  font-weight: 700;
+  color: var(--color-white);
+  text-align: center;
+  line-height: 1.05;
+  margin: 0;
+  text-shadow: 0 2px 40px rgba(0,0,0,0.7);
+  max-width: 18ch;
+}
+
+.scene-headline--s1 {
+  font-size: var(--text-6xl);
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  max-width: none;
+}
+
+.scene-headline--welcome {
+  font-size: var(--text-5xl);
+  max-width: 20ch;
+}
+
+.scene-headline--tagline {
+  font-size: var(--text-xl);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--color-white-70);
+  margin-top: var(--space-4);
+}
+
+.scene-subline {
+  font-size: var(--text-lg);
+  color: var(--color-white-70);
+  line-height: 1.65;
+  max-width: 44ch;
+  text-align: center;
+  margin: var(--space-4) auto 0;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.8);
+}
+
+/* S2 — centered welcome */
+.scene-content--s2 {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-inline: var(--space-8);
+}
+
+/* S3 — text left side */
+.scene-content--s3 {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42%;
+  padding-left: clamp(2rem, 6vw, 5rem);
+  text-align: left;
+}
+.scene-content--s3 .scene-headline { text-align: left; max-width: none; }
+.scene-content--s3 .scene-subline { text-align: left; margin: var(--space-4) 0 0; }
+
+/* S4 — text right side */
+.scene-content--s4 {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42%;
+  padding-right: clamp(2rem, 6vw, 5rem);
+  text-align: right;
+}
+.scene-content--s4 .scene-headline { text-align: right; max-width: none; }
+.scene-content--s4 .scene-subline { text-align: right; margin: var(--space-4) 0 0; }
+
+/* S5 — text left */
+.scene-content--s5 {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40%;
+  padding-left: clamp(2rem, 6vw, 5rem);
+  text-align: left;
+}
+.scene-content--s5 .scene-headline { text-align: left; max-width: none; }
+.scene-content--s5 .scene-subline { text-align: left; margin: var(--space-4) 0 0; }
+
+/* S6 — text centered above */
+.scene-content--s6 {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 12vh;
+  text-align: center;
+}
+
+/* S7 — brand reveal, centered */
+.scene-content--s7 {
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.scene-content--s7.is-visible {
+  pointer-events: auto;
+}
+
+.brand-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.brand-wordmark {
+  position: relative;
+  display: inline-block;
+}
+
+.brand-wordmark__text {
+  font-family: var(--font-display);
+  font-size: var(--text-6xl);
+  font-weight: 700;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-wordmark__glow {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-6xl);
+  font-weight: 700;
+  color: transparent;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: blur(24px);
+  opacity: 0.5;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.brand-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: center;
+  margin-top: var(--space-4);
+}
+
+/* ── Reduced motion fallback ──────────────────────── */
+.reduced-motion-content {
+  display: none;
+  position: relative;
+  min-height: 100vh;
+}
+
+.rm-bg {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+}
+
+.rm-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-8);
+  text-align: center;
+  gap: var(--space-6);
+}
+
+.rm-content h1 {
+  font-size: var(--text-5xl);
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.rm-content p {
+  font-size: var(--text-lg);
+  color: var(--color-white-70);
+  max-width: 44ch;
+}
+
+/* Reduced-motion: hide scroll experience, show static content */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-experience {
+    height: auto;
+  }
+
+  .scroll-experience__sticky {
+    display: none;
+  }
+
+  .reduced-motion-content {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ── Responsive ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .scene-people-img { max-width: 90%; }
+  .scene-people-img--s3 { max-width: 75%; margin-right: 0; }
+  .scene-people-img--s4 { max-width: 90%; }
+  .scene-people-img--s5 { max-width: 95%; }
+  .scene-people-img--s6 { max-width: 100%; }
+
+  .scene-content--s3,
+  .scene-content--s4,
+  .scene-content--s5 {
+    left: 0; right: 0;
+    width: 100%;
+    top: auto;
+    bottom: 0;
+    transform: none;
+    padding: var(--space-4) var(--space-6) var(--space-8);
+    text-align: center;
+    background: linear-gradient(to top, rgba(3,0,7,0.9) 0%, transparent 100%);
+  }
+
+  .scene-content--s3 .scene-headline,
+  .scene-content--s4 .scene-headline,
+  .scene-content--s5 .scene-headline,
+  .scene-content--s3 .scene-subline,
+  .scene-content--s4 .scene-subline,
+  .scene-content--s5 .scene-subline {
+    text-align: center;
+    margin: var(--space-3) auto 0;
+  }
+
+  .scene-content--s6 {
+    padding-top: 5vh;
+  }
+
+  .scene-sparkle-ring {
+    width: 180px;
+    height: 180px;
+  }
+
+  .brand-wordmark__text,
+  .brand-wordmark__glow {
+    font-size: var(--text-4xl);
+  }
+
+  .brand-ctas {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+</style>

@@ -1,0 +1,85 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+}
+
+const { variant = 'primary', href, type = 'button', class: className } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  href={href}
+  type={href ? undefined : type}
+  class:list={['btn', `btn--${variant}`, className]}
+>
+  <slot />
+</Tag>
+
+<style>
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.85em 2em;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), opacity var(--transition-fast);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-purple-mid);
+  outline-offset: 3px;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* Primary */
+.btn--primary {
+  background: var(--gradient-brand);
+  color: var(--color-white);
+  box-shadow: 0 4px 24px rgba(196, 0, 176, 0.35);
+}
+
+.btn--primary:hover {
+  box-shadow: 0 6px 36px rgba(196, 0, 176, 0.55), 0 0 0 1px rgba(255,0,200,0.3);
+  transform: translateY(-1px);
+}
+
+/* Secondary */
+.btn--secondary {
+  background: transparent;
+  color: var(--color-white);
+  border: 1px solid rgba(155, 48, 255, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.btn--secondary:hover {
+  border-color: rgba(155, 48, 255, 0.9);
+  background: rgba(123, 0, 224, 0.12);
+  box-shadow: 0 0 20px rgba(123, 0, 224, 0.3);
+}
+
+/* Ghost */
+.btn--ghost {
+  background: transparent;
+  color: var(--color-white-70);
+  padding-inline: 0;
+}
+
+.btn--ghost:hover {
+  color: var(--color-white);
+}
+</style>

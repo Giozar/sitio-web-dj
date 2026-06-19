@@ -1,0 +1,82 @@
+---
+import PackageCard from '../ui/PackageCard.astro';
+import type { Lang } from '../../i18n/strings';
+import { getStrings } from '../../i18n/strings';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const t = getStrings(lang);
+const p = t.packages;
+---
+
+<section id="paquetes" class="packages-section section">
+  <div class="packages-section__bg" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="packages-section__header reveal-on-enter">
+      <span class="section-label">{p.sectionLabel}</span>
+      <h2 class="section-title">{p.title}</h2>
+      <div class="divider-glow"></div>
+    </header>
+
+    <div class="packages-grid">
+      {p.items.map((pkg, i) => (
+        <div class="reveal-on-enter" style={`transition-delay: ${i * 0.1}s`}>
+          <PackageCard
+            name={pkg.name}
+            tagline={pkg.tagline}
+            features={pkg.features}
+            cta={pkg.cta}
+            recommended={pkg.recommended}
+            recommendedLabel={p.recommended}
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.packages-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.packages-section__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 100%, rgba(61, 0, 112, 0.2) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 30% at 30% 0%, rgba(196, 0, 176, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.packages-section__header {
+  max-width: 600px;
+  margin-bottom: var(--space-16);
+}
+
+.packages-section__header .section-title {
+  margin-bottom: 0;
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .packages-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-inline: auto;
+    gap: var(--space-8);
+  }
+}
+</style>

@@ -1,0 +1,76 @@
+---
+import ServiceCard from '../ui/ServiceCard.astro';
+import type { Lang } from '../../i18n/strings';
+import { getStrings } from '../../i18n/strings';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const t = getStrings(lang);
+const s = t.services;
+
+const icons = ['music', 'lightbulb', 'zap', 'monitor', 'sparkles', 'palette', 'settings'];
+---
+
+<section id="servicios" class="services-section section">
+  <div class="services-section__bg" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="services-section__header reveal-on-enter">
+      <span class="section-label">{s.sectionLabel}</span>
+      <h2 class="section-title">{s.title}</h2>
+      <div class="divider-glow"></div>
+    </header>
+
+    <div class="services-grid">
+      {s.items.map((item, i) => (
+        <div class="reveal-on-enter" style={`transition-delay: ${i * 0.07}s`}>
+          <ServiceCard
+            icon={icons[i] ?? 'star'}
+            title={item.title}
+            desc={item.desc}
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.services-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.services-section__bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(61, 0, 112, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.services-section__header {
+  max-width: 600px;
+  margin-bottom: var(--space-16);
+}
+
+.services-section__header .section-title {
+  margin-bottom: 0;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-6);
+}
+
+@media (max-width: 600px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
+</style>

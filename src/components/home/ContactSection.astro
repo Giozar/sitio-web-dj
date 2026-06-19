@@ -1,0 +1,422 @@
+---
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import type { Lang } from '../../i18n/strings';
+import { getStrings } from '../../i18n/strings';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'es' } = Astro.props;
+const t = getStrings(lang);
+const c = t.contact;
+const f = c.form;
+---
+
+<section id="contacto" class="contact-section section">
+  <div class="contact-section__bg" aria-hidden="true"></div>
+
+  <div class="container contact-section__inner">
+
+    <div class="contact-section__info reveal-on-enter">
+      <span class="section-label">{c.sectionLabel}</span>
+      <h2 class="section-title contact-section__title">{c.title}</h2>
+      <div class="divider-glow"></div>
+
+      <a
+        href="https://wa.me/521234567890"
+        class="whatsapp-btn"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={c.whatsapp}
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        {c.whatsapp}
+      </a>
+    </div>
+
+    <div class="contact-section__form-wrap reveal-on-enter">
+      <form
+        id="contact-form"
+        class="contact-form glass"
+        novalidate
+        aria-label="Formulario de contacto"
+      >
+        <div
+          id="form-status"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          class="form-status"
+        ></div>
+
+        <div class="form-row form-row--2col">
+          <div class="form-group">
+            <label for="name" class="form-label">{f.name} <span aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="form-input"
+              autocomplete="name"
+              required
+              aria-required="true"
+              aria-describedby="name-error"
+            />
+            <span id="name-error" class="form-error" role="alert" aria-live="assertive"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone" class="form-label">{f.phone} <span aria-hidden="true">*</span></label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              class="form-input"
+              autocomplete="tel"
+              required
+              aria-required="true"
+              aria-describedby="phone-error"
+            />
+            <span id="phone-error" class="form-error" role="alert" aria-live="assertive"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">{f.email} <span aria-hidden="true">*</span></label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="form-input"
+            autocomplete="email"
+            required
+            aria-required="true"
+            aria-describedby="email-error"
+          />
+          <span id="email-error" class="form-error" role="alert" aria-live="assertive"></span>
+        </div>
+
+        <div class="form-row form-row--2col">
+          <div class="form-group">
+            <label for="event-type" class="form-label">{f.eventType}</label>
+            <div class="form-select-wrap">
+              <select id="event-type" name="eventType" class="form-input form-select">
+                <option value="">— Seleccionar —</option>
+                {f.eventTypeOptions.map((opt) => (
+                  <option value={opt}>{opt}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="date" class="form-label">{f.date}</label>
+            <input
+              type="date"
+              id="date"
+              name="date"
+              class="form-input"
+              min={new Date().toISOString().split('T')[0]}
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="guests" class="form-label">{f.guests}</label>
+          <input
+            type="number"
+            id="guests"
+            name="guests"
+            class="form-input"
+            min="1"
+            max="5000"
+            placeholder="ej. 150"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="message" class="form-label">{f.message}</label>
+          <textarea
+            id="message"
+            name="message"
+            class="form-input form-textarea"
+            rows="4"
+            placeholder="Cuéntanos el tipo de evento, lugar, fecha y cualquier detalle especial..."
+          ></textarea>
+        </div>
+
+        <Button type="submit" variant="primary" class="form-submit">
+          <Icon name="arrow-right" size={18} />
+          {f.submit}
+        </Button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<script define:vars={{ successMsg: f.success, errorMsg: f.error, requiredMsg: f.required, invalidEmail: f.invalidEmail, invalidPhone: f.invalidPhone }}>
+  const form = document.getElementById('contact-form');
+  const statusEl = document.getElementById('form-status');
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearErrors();
+
+      let valid = true;
+
+      const name = form.querySelector('#name');
+      const phone = form.querySelector('#phone');
+      const email = form.querySelector('#email');
+
+      if (!name.value.trim()) {
+        showError('name-error', requiredMsg);
+        name.setAttribute('aria-invalid', 'true');
+        valid = false;
+      }
+
+      if (!phone.value.trim() || !/^[\d\s\+\-\(\)]{7,}$/.test(phone.value)) {
+        showError('phone-error', phone.value.trim() ? invalidPhone : requiredMsg);
+        phone.setAttribute('aria-invalid', 'true');
+        valid = false;
+      }
+
+      if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        showError('email-error', email.value.trim() ? invalidEmail : requiredMsg);
+        email.setAttribute('aria-invalid', 'true');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      // Stub: replace with real API call
+      const submitBtn = form.querySelector('[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '...';
+
+      setTimeout(() => {
+        showStatus(successMsg, 'success');
+        form.reset();
+        submitBtn.disabled = false;
+        submitBtn.textContent = successMsg.substring(0, 10) + '...';
+      }, 800);
+    });
+
+    form.querySelectorAll('.form-input').forEach((input) => {
+      input.addEventListener('input', () => {
+        const errorId = input.getAttribute('aria-describedby');
+        if (errorId) {
+          const errEl = document.getElementById(errorId);
+          if (errEl) errEl.textContent = '';
+        }
+        input.removeAttribute('aria-invalid');
+      });
+    });
+  }
+
+  function showError(id, msg) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = msg;
+  }
+
+  function clearErrors() {
+    document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+    document.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+    if (statusEl) { statusEl.textContent = ''; statusEl.className = 'form-status'; }
+  }
+
+  function showStatus(msg, type) {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.className = `form-status form-status--${type}`;
+  }
+</script>
+
+<style>
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-black-rich);
+}
+
+.contact-section__bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 0% 50%, rgba(123, 0, 224, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.contact-section__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--space-16);
+  align-items: start;
+}
+
+.contact-section__title {
+  font-size: var(--text-3xl);
+  line-height: 1.15;
+}
+
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.85em 1.8em;
+  border-radius: var(--radius-full);
+  background: #25d366;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: var(--space-8);
+  transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-btn:hover {
+  background: #1ebe5c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(37, 211, 102, 0.45);
+}
+
+/* Form */
+.contact-form {
+  border-radius: var(--radius-xl);
+  padding: var(--space-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.form-row--2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-white-70);
+}
+
+.form-label span {
+  color: var(--color-pink-neon);
+}
+
+.form-input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(155, 48, 255, 0.2);
+  border-radius: var(--radius-md);
+  padding: 0.75em 1em;
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  width: 100%;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.form-input:focus {
+  border-color: rgba(155, 48, 255, 0.6);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(123, 0, 224, 0.15);
+}
+
+.form-input[aria-invalid="true"] {
+  border-color: rgba(255, 50, 50, 0.6);
+  box-shadow: 0 0 0 3px rgba(255, 50, 50, 0.1);
+}
+
+.form-select-wrap {
+  position: relative;
+}
+
+.form-select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(155,48,255,0.7)' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 2.5em;
+}
+
+.form-select option {
+  background: #0d0019;
+  color: #fff;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-error {
+  font-size: var(--text-xs);
+  color: rgba(255, 100, 100, 0.9);
+  min-height: 1em;
+}
+
+.form-status {
+  font-size: var(--text-sm);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  display: none;
+}
+
+.form-status:not(:empty) {
+  display: block;
+}
+
+.form-status--success {
+  background: rgba(37, 211, 102, 0.12);
+  border: 1px solid rgba(37, 211, 102, 0.3);
+  color: #7deeaa;
+}
+
+.form-status--error {
+  background: rgba(255, 50, 50, 0.1);
+  border: 1px solid rgba(255, 50, 50, 0.3);
+  color: #ff9090;
+}
+
+.form-submit {
+  align-self: flex-start;
+  gap: var(--space-3);
+}
+
+@media (max-width: 900px) {
+  .contact-section__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row--2col {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form {
+    padding: var(--space-6);
+  }
+}
+</style>
