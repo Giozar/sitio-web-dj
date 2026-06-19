@@ -42,6 +42,7 @@ function initHomeAnimations() {
       if (!experience) return;
 
       const bgImgWrapper = experience.querySelector('.scene-background');
+      const bgOverlay    = experience.querySelector('.scene-bg-overlay');
       const entrance     = experience.querySelector('.scene--entrance');
       const s1Content    = experience.querySelector('#scene-content-s1');
       const s2Content    = experience.querySelector('#scene-content-s2');
@@ -60,6 +61,8 @@ function initHomeAnimations() {
       // ── Initial states (use autoAlpha per gsap-core skill) ──
       gsap.set(entrance, { scale: 1, autoAlpha: 1, filter: 'blur(0px) brightness(1)' });
       gsap.set(bgImgWrapper, { scale: 1.05 });
+      // Overlay starts lighter so the doorway reads vividly on load
+      if (bgOverlay) gsap.set(bgOverlay, { opacity: 0.85 });
       gsap.set(s1Content, { autoAlpha: 1 });
       // Use autoAlpha instead of opacity — sets visibility:hidden at 0, prevents ghost clicks
       gsap.set([s2Content, s3Content, s4Content, s5Content, s6Content, s7Content], { autoAlpha: 0 });
@@ -125,6 +128,13 @@ function initHomeAnimations() {
         }, 'entrance')
         .to(bgImgWrapper, {
           scale: 1.1,
+          ease: 'none',
+          duration: unit,
+        }, 'entrance')
+        // Deepen the cinematic overlay as the entrance brightens behind the
+        // hero copy — smooth, scrubbed, no flashing between contrast states
+        .to(bgOverlay, {
+          opacity: 1,
           ease: 'none',
           duration: unit,
         }, 'entrance')

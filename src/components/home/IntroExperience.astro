@@ -215,6 +215,9 @@ const s = t.scene;
   inset: 0;
   z-index: var(--z-background);
   will-change: transform;
+  /* Tame the bright neon so text reads; people images keep full vibrancy
+     because they live in a separate (.scene--people) layer above this. */
+  filter: brightness(0.8) saturate(1.08);
 }
 
 .scene-bg-img {
@@ -224,10 +227,25 @@ const s = t.scene;
   object-position: center;
 }
 
+/* Cinematic overlay — layered gradients (not a flat black wash) that
+   lift overall contrast while keeping the dance-floor center rich. */
 .scene-bg-overlay {
   position: absolute;
   inset: 0;
-  background: var(--gradient-dark-overlay);
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% 55%,
+      rgba(4, 2, 12, 0) 0%,
+      rgba(4, 2, 12, 0.18) 70%,
+      rgba(4, 2, 12, 0.5) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(3, 2, 10, 0.45) 0%,
+      rgba(3, 2, 10, 0.08) 42%,
+      rgba(3, 2, 10, 0.6) 100%
+    );
 }
 
 /* ── Particles ─────────────────────────────────────── */
@@ -338,6 +356,89 @@ const s = t.scene;
   /* will-change only on actively animating elements — applied by JS */
 }
 
+/* Localized contrast layer — a soft dark radial that hugs the text and
+   blends into the scene (no card/box edges). It fades in/out WITH the text
+   because opacity inherits down from the autoAlpha-animated .scene-content,
+   giving free "dynamic contrast" through the scroll. Position is tuned per
+   scene so it sits exactly where the copy lives. */
+.scene-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(14px);
+  background: radial-gradient(
+    ellipse 55% 45% at 50% 50%,
+    rgba(5, 3, 15, 0.8) 0%,
+    rgba(5, 3, 15, 0.5) 42%,
+    rgba(5, 3, 15, 0) 74%
+  );
+}
+
+/* Hero copy sits low-center → strongest, anchored to the bottom third */
+.scene-content--s1::before {
+  background: radial-gradient(
+    ellipse 60% 42% at 50% 82%,
+    rgba(5, 3, 15, 0.88) 0%,
+    rgba(5, 3, 15, 0.55) 45%,
+    rgba(5, 3, 15, 0) 75%
+  );
+}
+
+/* Centered scenes */
+.scene-content--s2::before {
+  background: radial-gradient(
+    ellipse 58% 40% at 50% 50%,
+    rgba(5, 3, 15, 0.82) 0%,
+    rgba(5, 3, 15, 0.5) 45%,
+    rgba(5, 3, 15, 0) 75%
+  );
+}
+
+/* Text on the LEFT (s3, s5) → darken the left band */
+.scene-content--s3::before,
+.scene-content--s5::before {
+  inset: -10% -25% -10% -15%;
+  background: radial-gradient(
+    ellipse 70% 60% at 30% 50%,
+    rgba(5, 3, 15, 0.82) 0%,
+    rgba(5, 3, 15, 0.45) 48%,
+    rgba(5, 3, 15, 0) 78%
+  );
+}
+
+/* Text on the RIGHT (s4) → darken the right band */
+.scene-content--s4::before {
+  inset: -10% -15% -10% -25%;
+  background: radial-gradient(
+    ellipse 70% 60% at 70% 50%,
+    rgba(5, 3, 15, 0.82) 0%,
+    rgba(5, 3, 15, 0.45) 48%,
+    rgba(5, 3, 15, 0) 78%
+  );
+}
+
+/* Corporate copy sits up top-center */
+.scene-content--s6::before {
+  background: radial-gradient(
+    ellipse 60% 38% at 50% 20%,
+    rgba(5, 3, 15, 0.82) 0%,
+    rgba(5, 3, 15, 0.5) 45%,
+    rgba(5, 3, 15, 0) 74%
+  );
+}
+
+/* Brand reveal — already dimmed by the timeline; keep it subtle */
+.scene-content--s7::before {
+  background: radial-gradient(
+    ellipse 55% 50% at 50% 50%,
+    rgba(5, 3, 15, 0.7) 0%,
+    rgba(5, 3, 15, 0.4) 48%,
+    rgba(5, 3, 15, 0) 78%
+  );
+}
+
 /* S1 — center hero text (starts visible, GSAP overrides others) */
 .scene-content--s1 {
   inset: 0;
@@ -354,16 +455,17 @@ const s = t.scene;
 .scene-tag {
   font-family: var(--font-sans);
   font-size: var(--text-xs);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-purple-mid);
   margin-bottom: var(--space-4);
   display: block;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85), 0 0 14px rgba(0, 0, 0, 0.5);
 }
 
 .scene-tag--scroll {
-  color: var(--color-white-40);
+  color: rgba(255, 255, 255, 0.6);
   animation: flicker 4s ease-in-out infinite;
   animation-delay: 1s;
 }
@@ -376,44 +478,60 @@ const s = t.scene;
   font-family: var(--font-display);
   font-size: var(--text-5xl);
   font-weight: 700;
-  color: var(--color-white);
+  /* Soft ivory white — high contrast, slightly warm */
+  color: rgba(255, 255, 255, 0.98);
   text-align: center;
   line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
   margin: 0;
-  text-shadow: 0 2px 40px rgba(0,0,0,0.7);
-  max-width: 18ch;
+  max-width: 16ch;
+  /* Layered shadow: tight legibility halo + soft depth + faint violet glow */
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.9),
+    0 3px 14px rgba(0, 0, 0, 0.7),
+    0 0 34px rgba(170, 80, 255, 0.22);
 }
 
+/* Hero headline — must read instantly on load, over the busiest area */
 .scene-headline--s1 {
-  font-size: var(--text-6xl);
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  max-width: none;
+  font-size: clamp(2.75rem, 8vw, 7rem);
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  max-width: 14ch;
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.88),
+    0 8px 30px rgba(0, 0, 0, 0.68),
+    0 0 32px rgba(170, 80, 255, 0.28);
 }
 
 .scene-headline--welcome {
   font-size: var(--text-5xl);
-  max-width: 20ch;
+  max-width: 18ch;
 }
 
 .scene-headline--tagline {
   font-size: var(--text-xl);
   font-family: var(--font-sans);
   font-weight: 400;
-  color: var(--color-white-70);
+  color: rgba(255, 255, 255, 0.85);
   margin-top: var(--space-4);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
 }
 
 .scene-subline {
   font-size: var(--text-lg);
-  color: var(--color-white-70);
+  /* Muted but still ≥4.5:1 over the darkened background, lighter than headline */
+  color: rgba(255, 255, 255, 0.85);
   line-height: 1.65;
-  max-width: 44ch;
+  max-width: 42ch;
   text-align: center;
   margin: var(--space-4) auto 0;
-  text-shadow: 0 1px 8px rgba(0,0,0,0.8);
+  text-wrap: pretty;
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.85),
+    0 2px 12px rgba(0, 0, 0, 0.6);
 }
 
 /* S2 — centered welcome */
@@ -598,12 +716,22 @@ const s = t.scene;
 
 /* ── Responsive ────────────────────────────────────── */
 @media (max-width: 768px) {
+  /* Dim the background a touch more and thin the particles so copy wins */
+  .scene-background {
+    filter: brightness(0.7) saturate(1.05);
+  }
+  .scene-particles {
+    opacity: 0.55;
+  }
+
   .scene-people-img { max-width: 90%; }
   .scene-people-img--s3 { max-width: 75%; margin-right: 0; }
   .scene-people-img--s4 { max-width: 90%; }
   .scene-people-img--s5 { max-width: 95%; }
   .scene-people-img--s6 { max-width: 100%; }
 
+  /* Side-positioned copy drops to a full-width band at the bottom, sitting
+     below the figures with a solid-to-transparent gradient (not just shadow) */
   .scene-content--s3,
   .scene-content--s4,
   .scene-content--s5 {
@@ -612,10 +740,34 @@ const s = t.scene;
     top: auto;
     bottom: 0;
     transform: none;
-    padding: var(--space-4) var(--space-6) var(--space-8);
+    padding: var(--space-6) var(--space-6) var(--space-10);
     text-align: center;
-    background: linear-gradient(to top, rgba(3,0,7,0.9) 0%, transparent 100%);
+    background: linear-gradient(to top, rgba(3,0,7,0.96) 0%, rgba(3,0,7,0.7) 45%, transparent 100%);
   }
+  /* The band already provides contrast; drop the radial to avoid doubling up */
+  .scene-content--s3::before,
+  .scene-content--s4::before,
+  .scene-content--s5::before {
+    display: none;
+  }
+
+  /* Centered/anchored scenes: deepen the localized radial on small screens */
+  .scene-content--s1::before {
+    background: radial-gradient(ellipse 90% 45% at 50% 84%,
+      rgba(5,3,15,0.94) 0%, rgba(5,3,15,0.6) 50%, rgba(5,3,15,0) 80%);
+  }
+  .scene-content--s2::before {
+    background: radial-gradient(ellipse 95% 45% at 50% 50%,
+      rgba(5,3,15,0.92) 0%, rgba(5,3,15,0.55) 50%, rgba(5,3,15,0) 82%);
+  }
+  .scene-content--s6::before {
+    background: radial-gradient(ellipse 95% 42% at 50% 22%,
+      rgba(5,3,15,0.92) 0%, rgba(5,3,15,0.55) 50%, rgba(5,3,15,0) 80%);
+  }
+
+  /* Shorten hero line length so it stays away from the edges */
+  .scene-headline--s1 { max-width: 11ch; }
+  .scene-subline { max-width: 34ch; }
 
   .scene-content--s3 .scene-headline,
   .scene-content--s4 .scene-headline,
