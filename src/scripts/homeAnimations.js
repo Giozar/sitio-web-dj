@@ -168,69 +168,111 @@ function initHomeAnimations() {
           duration: unit * 0.35,
         }, `welcome+=${unit * 0.75}`)
 
-      // ── Scene 3: Private party ─────────────────────────────
+      // ── Scene 3: Private party — dolly from depth ─────────
       .addLabel('private-party', unit * 2)
+        // People: emerge from far (small → slightly larger)
         .fromTo(s3People,
-          { autoAlpha: 0, x: 60, scale: 0.95 },
-          { autoAlpha: 1, x: 0, scale: 1, duration: unit * 0.45 },
+          { autoAlpha: 0, scale: 0.85 },
+          { autoAlpha: 1, scale: 0.95, ease: 'power2.out', duration: unit * 0.32 },
           'private-party'
         )
-        .fromTo(s3Content,
-          { autoAlpha: 0, x: -40 },
-          { autoAlpha: 1, x: 0, duration: unit * 0.45 },
-          `private-party+=${unit * 0.08}`
+        // People: dolly approach (scale grows linearly with scroll)
+        .to(s3People,
+          { scale: 1.12, ease: 'none', duration: unit * 0.40 },
+          `private-party+=${unit * 0.32}`
         )
-        .to([s3People, s3Content], {
-          autoAlpha: 0, duration: unit * 0.3, ease: 'power2.in',
-        }, `private-party+=${unit * 0.78}`)
+        // People: pass through / fade out (zoom-past)
+        .to(s3People,
+          { scale: 1.25, autoAlpha: 0, ease: 'power1.in', duration: unit * 0.33 },
+          `private-party+=${unit * 0.72}`
+        )
+        // Text: enter (no scale — stays readable)
+        .fromTo(s3Content,
+          { autoAlpha: 0, y: 20 },
+          { autoAlpha: 1, y: 0, ease: 'power2.out', duration: unit * 0.38 },
+          `private-party+=${unit * 0.10}`
+        )
+        // Text: exit
+        .to(s3Content,
+          { autoAlpha: 0, y: -15, ease: 'power2.in', duration: unit * 0.28 },
+          `private-party+=${unit * 0.68}`
+        )
 
-      // ── Scene 4: Quinceañera ───────────────────────────────
+      // ── Scene 4: Quinceañera — emerges behind s3 exit ─────
       .addLabel('quinceanera', unit * 3)
+        // People: start unit*0.10 early → solapada with s3 fade-out
         .fromTo(s4People,
-          { autoAlpha: 0, y: 40, scale: 0.96 },
-          { autoAlpha: 1, y: 0, scale: 1, duration: unit * 0.45 },
-          'quinceanera'
+          { autoAlpha: 0, scale: 0.85 },
+          { autoAlpha: 1, scale: 0.95, ease: 'power2.out', duration: unit * 0.32 },
+          `quinceanera-=${unit * 0.10}`
+        )
+        .to(s4People,
+          { scale: 1.12, ease: 'none', duration: unit * 0.40 },
+          `quinceanera+=${unit * 0.22}`
+        )
+        .to(s4People,
+          { scale: 1.25, autoAlpha: 0, ease: 'power1.in', duration: unit * 0.33 },
+          `quinceanera+=${unit * 0.62}`
         )
         .fromTo(s4Content,
-          { autoAlpha: 0, x: 40 },
-          { autoAlpha: 1, x: 0, duration: unit * 0.45 },
-          `quinceanera+=${unit * 0.08}`
+          { autoAlpha: 0, y: 20 },
+          { autoAlpha: 1, y: 0, ease: 'power2.out', duration: unit * 0.38 },
+          'quinceanera'
         )
-        .to([s4People, s4Content], {
-          autoAlpha: 0, duration: unit * 0.3, ease: 'power2.in',
-        }, `quinceanera+=${unit * 0.78}`)
+        .to(s4Content,
+          { autoAlpha: 0, y: -15, ease: 'power2.in', duration: unit * 0.28 },
+          `quinceanera+=${unit * 0.58}`
+        )
 
-      // ── Scene 5: Wedding ───────────────────────────────────
+      // ── Scene 5: Wedding — emerges behind s4 exit ─────────
       .addLabel('wedding', unit * 4)
         .fromTo(s5People,
-          { autoAlpha: 0, x: -50, scale: 0.97 },
-          { autoAlpha: 1, x: 0, scale: 1, duration: unit * 0.45 },
-          'wedding'
+          { autoAlpha: 0, scale: 0.85 },
+          { autoAlpha: 1, scale: 0.95, ease: 'power2.out', duration: unit * 0.32 },
+          `wedding-=${unit * 0.10}`
+        )
+        .to(s5People,
+          { scale: 1.12, ease: 'none', duration: unit * 0.40 },
+          `wedding+=${unit * 0.22}`
+        )
+        .to(s5People,
+          { scale: 1.25, autoAlpha: 0, ease: 'power1.in', duration: unit * 0.33 },
+          `wedding+=${unit * 0.62}`
         )
         .fromTo(s5Content,
-          { autoAlpha: 0, x: -30 },
-          { autoAlpha: 1, x: 0, duration: unit * 0.45 },
-          `wedding+=${unit * 0.08}`
+          { autoAlpha: 0, y: 20 },
+          { autoAlpha: 1, y: 0, ease: 'power2.out', duration: unit * 0.38 },
+          'wedding'
         )
-        .to([s5People, s5Content], {
-          autoAlpha: 0, duration: unit * 0.3, ease: 'power2.in',
-        }, `wedding+=${unit * 0.78}`)
+        .to(s5Content,
+          { autoAlpha: 0, y: -15, ease: 'power2.in', duration: unit * 0.28 },
+          `wedding+=${unit * 0.58}`
+        )
 
-      // ── Scene 6: Corporate ────────────────────────────────
+      // ── Scene 6: Corporate — emerges behind s5 exit ───────
       .addLabel('corporate', unit * 5)
         .fromTo(s6People,
-          { autoAlpha: 0, scale: 0.9, x: 50 },
-          { autoAlpha: 1, scale: 1, x: 0, duration: unit * 0.45 },
-          'corporate'
+          { autoAlpha: 0, scale: 0.85 },
+          { autoAlpha: 1, scale: 0.95, ease: 'power2.out', duration: unit * 0.32 },
+          `corporate-=${unit * 0.10}`
+        )
+        .to(s6People,
+          { scale: 1.12, ease: 'none', duration: unit * 0.40 },
+          `corporate+=${unit * 0.22}`
+        )
+        .to(s6People,
+          { scale: 1.25, autoAlpha: 0, ease: 'power1.in', duration: unit * 0.33 },
+          `corporate+=${unit * 0.62}`
         )
         .fromTo(s6Content,
-          { autoAlpha: 0, y: -20 },
-          { autoAlpha: 1, y: 0, duration: unit * 0.45 },
-          `corporate+=${unit * 0.08}`
+          { autoAlpha: 0, y: 20 },
+          { autoAlpha: 1, y: 0, ease: 'power2.out', duration: unit * 0.38 },
+          'corporate'
         )
-        .to([s6People, s6Content], {
-          autoAlpha: 0, duration: unit * 0.3, ease: 'power2.in',
-        }, `corporate+=${unit * 0.78}`)
+        .to(s6Content,
+          { autoAlpha: 0, y: -15, ease: 'power2.in', duration: unit * 0.28 },
+          `corporate+=${unit * 0.58}`
+        )
 
       // ── Scene 7: Brand reveal ─────────────────────────────
       .addLabel('brand', unit * 6)
