@@ -16,7 +16,7 @@ const {
   lang = 'es',
   title,
   description,
-  ogImage = '/assets/images/prototipo.png',
+  ogImage = '/assets/images/avif/prototipo.avif',
 } = Astro.props;
 
 const t = getStrings(lang);
@@ -66,8 +66,8 @@ const skipLabel = lang === 'es' ? 'Ir al contenido principal' : 'Skip to main co
     <meta name="theme-color" content="#030007" />
 
     <!-- Preload critical hero assets (performance: no lazy load on these) -->
-    <link rel="preload" as="image" href="/assets/images/background.png" />
-    <link rel="preload" as="image" href="/assets/images/entrada.png" />
+    <link rel="preload" as="image" href="/assets/images/avif/background.avif" />
+    <link rel="preload" as="image" href="/assets/images/avif/entrada.avif" />
 
     <!-- LocalBusiness schema — fill url/telephone when domain is known -->
     <script type="application/ld+json">
@@ -78,7 +78,7 @@ const skipLabel = lang === 'es' ? 'Ir al contenido principal' : 'Skip to main co
         "description": "Producción de eventos profesionales: sonido, iluminación, DJ, pantallas LED, video y efectos especiales para quinceañeras, bodas, fiestas privadas y eventos corporativos.",
         "url": "https://sonidodj.mx",
         "telephone": "",
-        "image": "/assets/images/prototipo.png",
+        "image": "/assets/images/avif/prototipo.avif",
         "priceRange": "$$",
         "address": {
           "@type": "PostalAddress",
