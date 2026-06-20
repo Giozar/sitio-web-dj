@@ -289,6 +289,18 @@ const s = t.scene;
   pointer-events: none;
 }
 
+/* Portrait (phones/tablets): the 3:2 doorway is wider than a tall viewport, so
+   `contain` shrinks it into a small band pinned to the bottom — and the zoom-in
+   would target the empty center. `cover` keeps it full-bleed; since the image is
+   always height-bound in portrait, only the sides crop (full doorway stays
+   visible top-to-bottom) and the scale animation now zooms into the doorway. */
+@media (orientation: portrait) {
+  .scene-entrance-img {
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
 /* ── People scenes ─────────────────────────────────── */
 .scene--people {
   position: absolute;
@@ -796,6 +808,26 @@ const s = t.scene;
   .brand-ctas {
     flex-direction: column;
     align-items: center;
+  }
+}
+
+/* Portrait: people in s3/s4/s5 are full-body cutouts AND their copy drops to a
+   bottom band on small screens — by default both sit at the bottom and the text
+   covers the figures' legs. Lift the figures into the upper area so copy and
+   people stack cleanly. `cover` is NOT an option here (would crop heads/feet of
+   side figures); keep `contain`. s6 already has its copy on top, so it's left
+   bottom-anchored. */
+@media (max-width: 768px) and (orientation: portrait) {
+  #scene-people-s3,
+  #scene-people-s4,
+  #scene-people-s5 {
+    bottom: 32vh;
+    align-items: flex-end;
+  }
+  .scene-people-img--s3,
+  .scene-people-img--s4,
+  .scene-people-img--s5 {
+    max-height: 56vh;
   }
 }
 </style>
