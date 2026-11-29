@@ -216,6 +216,8 @@ const s = t.scene;
   position: sticky;
   top: 0;
   height: 100vh;
+  /* Visible height on mobile (browser bars), so bottom copy is never cut */
+  height: 100svh;
   overflow: hidden;
 }
 
@@ -906,6 +908,110 @@ const s = t.scene;
   }
 }
 
+/* Short landscape (phones on their side, ~360-430px tall): everything that is
+   sized by width alone gets too tall, so cap it by height */
+@media (max-height: 500px) and (orientation: landscape) {
+  .scene-mascot {
+    width: clamp(64px, 22vh, 96px);
+    margin-bottom: 0;
+  }
+
+  .scene-content--s1 {
+    padding-bottom: 7vh;
+  }
+
+  .scene-headline--s1 {
+    font-size: clamp(1.9rem, 10vh, 3rem);
+    max-width: 20ch;
+  }
+
+  .scene-headline {
+    font-size: clamp(1.6rem, 9vh, 2.4rem);
+  }
+
+  .scene-subline {
+    font-size: var(--text-base);
+    margin-top: var(--space-2);
+  }
+
+  .scene-tag {
+    margin-bottom: var(--space-2);
+  }
+
+  .scene-people-img {
+    max-height: 88vh;
+  }
+
+  .scene-content--s6 {
+    padding-top: 4vh;
+  }
+
+  .brand-reveal {
+    gap: var(--space-3);
+  }
+
+  .brand-wordmark__text,
+  .brand-wordmark__glow {
+    font-size: clamp(2.2rem, 16vh, 3.5rem);
+  }
+
+  .scene-headline--tagline {
+    font-size: var(--text-base);
+    margin-top: 0;
+  }
+
+  .brand-ctas {
+    flex-direction: row;
+    margin-top: var(--space-2);
+  }
+}
+
+/* Short portrait phones (iPhone SE ≈ 375×548 visible with Safari's bars):
+   40px headlines wrapped to 4 lines and the copy band covered the people */
+@media (orientation: portrait) and (max-height: 700px) {
+  .scene-mascot {
+    width: clamp(84px, 16vh, 110px);
+  }
+
+  .scene-content--s1 {
+    padding-bottom: 11vh;
+  }
+
+  .scene-headline--s1 {
+    font-size: clamp(2.2rem, 10.5vw, 2.75rem);
+  }
+
+  .scene-headline,
+  .scene-headline--welcome {
+    font-size: clamp(1.6rem, 7.4vw, 2rem);
+  }
+
+  .scene-subline {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    max-width: 32ch;
+  }
+
+  .scene-tag {
+    margin-bottom: var(--space-2);
+  }
+
+  .scene-content--s3,
+  .scene-content--s4,
+  .scene-content--s5 {
+    padding: var(--space-4) var(--space-5) var(--space-6);
+  }
+
+  .brand-reveal {
+    gap: var(--space-4);
+  }
+
+  .scene-headline--tagline {
+    font-size: var(--text-base);
+    max-width: 26ch;
+  }
+}
+
 /* Portrait: people in s3/s4/s5 are full-body cutouts AND their copy drops to a
    bottom band on small screens — by default both sit at the bottom and the text
    covers the figures' legs. Lift the figures into the upper area so copy and
@@ -923,6 +1029,20 @@ const s = t.scene;
   .scene-people-img--s4,
   .scene-people-img--s5 {
     max-height: 56vh;
+  }
+}
+
+@media (max-width: 768px) and (orientation: portrait) and (max-height: 700px) {
+  #scene-people-s3,
+  #scene-people-s4,
+  #scene-people-s5 {
+    bottom: 30vh;
+  }
+
+  .scene-people-img--s3,
+  .scene-people-img--s4,
+  .scene-people-img--s5 {
+    max-height: 58vh;
   }
 }
 </style>

@@ -27,7 +27,8 @@ function initHomeAnimations() {
     {
       reduceMotion: '(prefers-reduced-motion: reduce)',
       noReduceMotion: '(prefers-reduced-motion: no-preference)',
-      isMobile: '(max-width: 768px)',
+      // Small screens, plus touch phones on their side (wide but short)
+      isMobile: '(max-width: 768px), (max-height: 560px) and (pointer: coarse)',
       isDesktop: '(min-width: 769px)',
     },
     (context) => {

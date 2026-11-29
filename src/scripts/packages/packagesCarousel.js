@@ -15,7 +15,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // Keep in sync with the portrait media query in PackagesSection.astro
-const STACK_MQ = '(max-width: 768px), (orientation: portrait)';
+const STACK_MQ = '(orientation: portrait)';
 
 const smoother = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const smooth = (t) => t * t * (3 - 2 * t);
@@ -74,6 +74,19 @@ export function initPackagesCarousel() {
   let entry = 0;
   let active = -1;
   let openIndex = -1;
+  // Portrait: px to move an open case from the deck's centre to the centre of
+  // the stage below the navbar (header and arrows hide while it is open)
+  let openShiftY = 0;
+  const stage = section.querySelector('.cases__stage');
+  function measure() {
+    if (!stage) return;
+    const st = stage.getBoundingClientRect();
+    const dk = deck.getBoundingClientRect();
+    // Centre of the area below the fixed navbar
+    const navH = parseFloat(getComputedStyle(section).getPropertyValue('--nav-height')) || 0;
+    const target = st.top + navH + (st.height - navH) / 2;
+    openShiftY = target - (dk.top + dk.height / 2);
+  }
 
   function render() {
     const dim = Math.max(...opens.map((o) => o.v));
@@ -121,6 +134,7 @@ export function initPackagesCarousel() {
         z: pose.z,
         rotationY: pose.ry,
         rotationZ: pose.rz,
+        y: stacked ? openShiftY * o : 0,
         zIndex,
         '--open': o,
         '--dim': (dim - o) * 0.55,
@@ -144,6 +158,7 @@ export function initPackagesCarousel() {
   function open(i) {
     if (openIndex !== -1 && openIndex !== i) close(openIndex);
     openIndex = i;
+    measure();
     cases[i].classList.add('is-open');
     section.classList.add('has-open');
     toggles[i]?.setAttribute('aria-expanded', 'true');
@@ -279,6 +294,11 @@ export function initPackagesCarousel() {
 
   const onMq = () => {
     stacked = mq.matches;
+    measure();
+    render();
+  };
+  const onResize = () => {
+    measure();
     render();
   };
 
@@ -292,8 +312,10 @@ export function initPackagesCarousel() {
   deck.addEventListener('pointerup', onPointerUp);
   deck.addEventListener('pointercancel', onPointerCancel);
   mq.addEventListener('change', onMq);
+  window.addEventListener('resize', onResize);
 
   setActive(0);
+  measure();
   render();
 
   return () => {
@@ -307,6 +329,7 @@ export function initPackagesCarousel() {
     deck.removeEventListener('pointerup', onPointerUp);
     deck.removeEventListener('pointercancel', onPointerCancel);
     mq.removeEventListener('change', onMq);
+    window.removeEventListener('resize', onResize);
     gsap.killTweensOf(opens);
     tl.scrollTrigger?.kill();
     tl.kill();

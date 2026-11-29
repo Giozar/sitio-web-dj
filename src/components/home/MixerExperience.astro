@@ -354,8 +354,50 @@ const pad = (n: number) => String(n).padStart(2, '0');
   box-shadow: var(--glow-pink);
 }
 
-/* Portrait / mobile: mixer on top, copy at the bottom */
-@media (max-width: 768px), (orientation: portrait) {
+/* Short landscape (phones on their side, small laptops): keep the desktop
+   layout but scale the copy and the channel ticks by height */
+@media (max-height: 560px) and (orientation: landscape) {
+  .mixer.is-enhanced .mixer__ui {
+    /* Narrower copy column so the mixer keeps its half of a phone screen */
+    grid-template-columns: minmax(0, 22rem) 1fr auto;
+    padding-top: calc(var(--nav-height) + var(--space-2));
+    padding-bottom: var(--space-3);
+  }
+
+  .mixer.is-enhanced .mixer__header .section-label {
+    margin-bottom: var(--space-1);
+  }
+
+  .mixer.is-enhanced .mixer__title {
+    font-size: var(--text-lg);
+  }
+
+  .mixer.is-enhanced .mixer__panel-title {
+    font-size: clamp(1.5rem, 8vh, 2.25rem);
+    margin-bottom: var(--space-2);
+  }
+
+  .mixer.is-enhanced .mixer__panel-desc {
+    font-size: var(--text-sm);
+    max-width: 40ch;
+  }
+
+  .mixer.is-enhanced .mixer__ticks {
+    gap: 0;
+  }
+
+  .mixer__tick {
+    min-height: 26px;
+  }
+
+  .mixer__hint {
+    display: none;
+  }
+}
+
+/* Portrait (by shape, like the 3D scene: aspect < 1): mixer on top, copy at
+   the bottom. Narrow landscape phones keep the side-by-side layout. */
+@media (orientation: portrait) {
   .mixer.is-enhanced {
     height: calc(var(--services) * 100svh);
   }
@@ -411,6 +453,48 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   .mixer__hint {
     display: none;
+  }
+}
+
+/* Short portrait phones (iPhone SE): leave the 3D mixer room at the top */
+@media (orientation: portrait) and (max-height: 700px) {
+  .mixer.is-enhanced .mixer__ui {
+    padding-top: calc(var(--nav-height) + var(--space-3));
+    padding-bottom: var(--space-4);
+  }
+
+  .mixer.is-enhanced .mixer__header .section-label {
+    margin-bottom: var(--space-1);
+  }
+
+  .mixer.is-enhanced .mixer__title {
+    font-size: var(--text-lg);
+  }
+
+  .mixer.is-enhanced .mixer__panels {
+    min-height: 10.5rem;
+  }
+
+  .mixer.is-enhanced .mixer__panel-title {
+    font-size: clamp(1.4rem, 6.6vw, 1.75rem);
+    margin-bottom: var(--space-2);
+  }
+
+  .mixer.is-enhanced .mixer__panel-desc {
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+
+  .mixer.is-enhanced .mixer__ticks {
+    margin-block: var(--space-3) var(--space-2);
+  }
+
+  .mixer__tick {
+    min-height: 36px;
+  }
+
+  .mixer__sound {
+    padding: var(--space-2) var(--space-4);
   }
 }
 </style>

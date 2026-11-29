@@ -168,7 +168,8 @@ const navItems = [
   margin-left: auto;
 }
 
-@media (max-width: 768px) {
+/* The full nav (brand + 4 links + CTA) needs ~900px: tablets get the menu */
+@media (max-width: 960px) {
   .navbar__nav,
   .navbar__cta {
     display: none;

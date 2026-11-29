@@ -165,7 +165,7 @@ const ACCENTS = [
 /* ── Shared ────────────────────────────────────────── */
 .cases {
   /* Bounded by width (the open case is 2x wide) and by height (stage) */
-  --case-w: min(31rem, 40vw, calc((100svh - 16rem) / 0.88));
+  --case-w: min(31rem, 40vw, calc((100svh - 20rem) / 0.88));
   --case-h: calc(var(--case-w) * 0.88);
   --case-d: 22px;
   position: relative;
@@ -275,7 +275,7 @@ const ACCENTS = [
 
 .case__name {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 10.5cqi, 3.25rem);
+  font-size: clamp(1.35rem, 10.5cqi, 3.25rem);
   line-height: 1.04;
   letter-spacing: -0.01em;
   margin: 0 0 4cqi;
@@ -283,8 +283,8 @@ const ACCENTS = [
 }
 
 .case__tagline {
-  font-size: clamp(0.875rem, 4cqi, 1.125rem);
-  line-height: 1.55;
+  font-size: clamp(0.78rem, 4cqi, 1.125rem);
+  line-height: 1.5;
   color: var(--color-white-70);
   max-width: 30ch;
   margin: 0;
@@ -548,7 +548,7 @@ const ACCENTS = [
   opacity: 0.5;
 }
 
-@media (max-width: 768px), (orientation: portrait) {
+@media (orientation: portrait) {
   .cases__beam {
     width: 46vw;
   }
@@ -785,10 +785,17 @@ const ACCENTS = [
 
 /* Portrait / mobile: the lid hinges on the top edge and opens upwards
    (keep this query in sync with STACK_MQ in packagesCarousel.js) */
-@media (max-width: 768px), (orientation: portrait) {
+@media (orientation: portrait) {
   .cases {
-    /* Opens upwards, so two case heights must fit the stage */
-    --case-w: min(24rem, 86vw, calc((100svh - 13rem) / 1.76));
+    /* Closed, the case fits between header and arrows (≈16.5rem). Open, the
+       header and arrows hide and the two halves use the whole stage below
+       the navbar. Tablets reach 28rem. */
+    --case-w: min(
+      28rem,
+      86vw,
+      calc((100svh - 16.5rem) / 0.88),
+      calc((100svh - var(--nav-height) - 2.5rem) / 1.76)
+    );
     --case-d: 16px;
   }
 
@@ -810,13 +817,72 @@ const ACCENTS = [
     transform: rotateX(180deg);
   }
 
-  .case__tracks {
-    gap: 1.2cqi;
-    font-size: clamp(0.8rem, 4.1cqi, 1rem);
+  .cases.is-enhanced .cases__title {
+    font-size: var(--text-2xl);
   }
 
-  .case__tracks li {
-    padding-bottom: 1.2cqi;
+  /* While a case is open its two halves need the room: header and arrows
+     step aside (the case's own "Close" stays) */
+  .cases.is-enhanced .cases__header,
+  .cases.is-enhanced .cases__nav {
+    transition: opacity 0.35s ease, visibility 0.35s;
+  }
+
+  .cases.has-open .cases__header,
+  .cases.has-open .cases__nav {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Inside the lid, size the tracklist by the lid's HEIGHT too (cqh), so six
+   features (some wrapping to two lines) always fit, from phones to desktop.
+   Only when enhanced: the static layout has no fixed height to measure. */
+.cases.is-enhanced .case__booklet {
+  container-type: size;
+  padding: 6cqh 8cqi;
+}
+
+.cases.is-enhanced .case__booklet-label {
+  margin-bottom: 3.5cqh;
+}
+
+.cases.is-enhanced .case__tracks {
+  gap: 1.5cqh;
+  font-size: clamp(0.66rem, min(3.9cqi, 4.9cqh), 1.1rem);
+}
+
+.cases.is-enhanced .case__tracks li {
+  padding-bottom: 1.5cqh;
+}
+
+.cases.is-enhanced .case__close {
+  margin-top: 3.5cqh;
+}
+
+/* Short landscape (phones on their side): smaller header, no hint, cases
+   sized by the little height there is */
+@media (max-height: 500px) and (orientation: landscape) {
+  .cases {
+    --case-w: min(31rem, 40vw, calc((100svh - 10rem) / 0.88));
+  }
+
+  .cases.is-enhanced .cases__ui {
+    padding-top: calc(var(--nav-height) + var(--space-2));
+    padding-bottom: var(--space-2);
+  }
+
+  .cases.is-enhanced .cases__header .section-label,
+  .cases.is-enhanced .cases__hint {
+    display: none;
+  }
+
+  .cases.is-enhanced .cases__title {
+    font-size: var(--text-lg);
+  }
+
+  .case__cover-top {
+    font-size: 0.6rem;
   }
 }
 </style>
