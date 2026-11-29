@@ -283,6 +283,31 @@ function initHomeAnimations() {
           'brand'
         );
 
+      // ── Outro: shockwaves blend the hall into #servicios ──
+      // Rings ripple out from under the brand (echoing the mixer's own
+      // shockwaves) while the black "void" swallows the hall. It finishes
+      // (~6.55 units) before #servicios starts overlapping the intro (its
+      // -20svh margin), so the mixer's edge rises over a frame that is already black.
+      const outroVoid = experience.querySelector('.scene-outro__void');
+      const outroRings = experience.querySelectorAll('.scene-outro__ring');
+      if (outroVoid && outroRings.length) {
+        gsap.set(outroVoid, { scale: 0, autoAlpha: 1 });
+        gsap.set(outroRings, { scale: 0.04, autoAlpha: 0 });
+
+        tl.addLabel('outro', unit * 6.0);
+        outroRings.forEach((ring, i) => {
+          const at = unit * (i * 0.08);
+          tl.fromTo(ring, { scale: 0.04 }, { scale: 1.25, ease: 'power1.out', duration: unit * 0.4 }, `outro+=${at}`)
+            .fromTo(ring, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none', duration: unit * 0.08 }, `outro+=${at}`)
+            .to(ring, { autoAlpha: 0, ease: 'power1.in', duration: unit * 0.3 }, `outro+=${at + unit * 0.15}`);
+        });
+        tl.fromTo(outroVoid,
+          { scale: 0 },
+          { scale: 2.1, ease: 'power1.in', duration: unit * 0.45 },
+          `outro+=${unit * 0.1}`
+        );
+      }
+
       // ── #servicios: scroll-driven 3D mixer (lazy-loads Three.js) ──
       // Created before the triggers below so they measure the tall layout.
       const cleanupMixer = initMixerExperience({ mobile: Boolean(isMobile) });

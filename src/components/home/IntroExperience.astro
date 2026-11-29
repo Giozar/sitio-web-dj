@@ -64,6 +64,14 @@ const s = t.scene;
       </div>
     </div>
 
+    <!-- Outro: shockwaves (like the mixer's) wipe the hall into the mixer's black -->
+    <div class="scene-outro" aria-hidden="true">
+      <span class="scene-outro__void"></span>
+      {Array.from({ length: 4 }).map((_, i) => (
+        <span class={`scene-outro__ring scene-outro__ring--${i % 2 ? 'pink' : 'purple'}`} />
+      ))}
+    </div>
+
     <!-- Scene 1: Entrance -->
     <div class="scene scene--entrance" id="scene-entrance" aria-hidden="true">
       <img
@@ -260,6 +268,70 @@ const s = t.scene;
 .smoke-layer {
   position: absolute;
   inset: 0;
+}
+
+/* ── Outro: shockwaves into #servicios ───────────────
+   Floor-like elliptical rings expand from under the brand reveal while a
+   soft-edged "void" in the mixer's exact black (--color-black) grows behind
+   them. By the end of the timeline it covers the whole frame, so when the
+   sticky releases its bottom edge is the same black as the mixer: no seam.
+   Sits above the hall/people/particles, below the brand copy (z-content). */
+.scene-outro {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-particles);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scene-outro__void,
+.scene-outro__ring {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  /* `translate` composes with GSAP's `transform: scale()` */
+  translate: -50% -50%;
+  border-radius: 50%;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.scene-outro__void {
+  width: 140vmax;
+  height: 140vmax;
+  background: radial-gradient(
+    circle closest-side,
+    var(--color-black) 0%,
+    var(--color-black) 60%,
+    rgba(7, 0, 15, 0.9) 70%,
+    rgba(123, 0, 224, 0.2) 84%,
+    rgba(255, 0, 200, 0.07) 92%,
+    transparent 100%
+  );
+}
+
+.scene-outro__ring {
+  width: 120vmax;
+  height: 46vmax;
+  border: 2px solid;
+}
+
+.scene-outro__ring--purple {
+  border-color: rgba(155, 48, 255, 0.85);
+  box-shadow: 0 0 22px rgba(155, 48, 255, 0.55), inset 0 0 22px rgba(155, 48, 255, 0.35);
+}
+
+.scene-outro__ring--pink {
+  border-color: rgba(255, 0, 200, 0.75);
+  box-shadow: 0 0 22px rgba(255, 0, 200, 0.5), inset 0 0 22px rgba(255, 0, 200, 0.3);
+}
+
+@media (orientation: portrait) {
+  .scene-outro__ring {
+    width: 150vmax;
+    height: 70vmax;
+  }
 }
 
 /* ── Entrance ─────────────────────────────────────── */

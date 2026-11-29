@@ -46,6 +46,12 @@ export function initMixerExperience({ mobile = false } = {}) {
   const ticks = Array.from(section.querySelectorAll('.mixer__tick'));
   const soundBtn = section.querySelector('.mixer__sound');
   const soundLabel = section.querySelector('.mixer__sound-label');
+  // Chrome that emerges after the intro's shockwaves (panels are handled apart)
+  const chrome = [
+    section.querySelector('.mixer__header'),
+    section.querySelector('.mixer__controls'),
+    section.querySelector('.mixer__ticks'),
+  ].filter(Boolean);
   const count = panels.length;
   if (!canvas || !count) return () => {};
 
@@ -57,6 +63,8 @@ export function initMixerExperience({ mobile = false } = {}) {
   let servicePos = 0;
   let active = -1;
   let soundTimer = 0;
+  let entry = 0; // 0 → 1: UI fades in once the mixer has risen
+  let landed = false;
 
   gsap.set(canvas, { autoAlpha: 0 });
 
@@ -65,7 +73,7 @@ export function initMixerExperience({ mobile = false } = {}) {
   function renderPanels(s) {
     panels.forEach((panel, j) => {
       const d = s - j;
-      gsap.set(panel, { opacity: clamp01(1 - Math.abs(d) * 2.4), y: -d * 48 });
+      gsap.set(panel, { opacity: clamp01(1 - Math.abs(d) * 2.4) * entry, y: -d * 48 + (1 - entry) * 24 });
     });
   }
 
@@ -106,6 +114,21 @@ export function initMixerExperience({ mobile = false } = {}) {
   });
   tl.to(proxy, { p: count, ease: 'none', duration: 1, onUpdate: () => update(proxy.p) });
 
+  // The copy arrives after the intro's waves have cleared the hall
+  function setEntry(progress) {
+    entry = smoother(clamp01((progress - 0.25) / 0.4));
+    gsap.set(chrome, { opacity: entry, y: (1 - entry) * 24 });
+    renderPanels(servicePos);
+    // The intro's CSS shockwaves hand off to the mixer's 3D ones: one burst
+    // when it lands (re-arms after scrolling back up)
+    if (progress >= 0.55 && !landed) {
+      landed = true;
+      scene?.pulse();
+    } else if (progress < 0.15) {
+      landed = false;
+    }
+  }
+
   // ── Mixer rises out of the smoke as the section enters ──
   const introST = ScrollTrigger.create({
     trigger: section,
@@ -113,9 +136,11 @@ export function initMixerExperience({ mobile = false } = {}) {
     end: 'top top',
     onUpdate: (self) => {
       scene?.setIntro(self.progress);
+      setEntry(self.progress);
     },
     onLeave: () => {
       scene?.setIntro(1);
+      setEntry(1);
     },
   });
 
@@ -141,7 +166,7 @@ export function initMixerExperience({ mobile = false } = {}) {
       // WebGL failed: fall back to the static list layout
       console.warn('[mixer] 3D scene unavailable, using static layout', err);
       section.classList.remove('is-enhanced');
-      gsap.set(panels, { clearProps: 'opacity,transform' });
+      gsap.set([...panels, ...chrome], { clearProps: 'opacity,transform' });
       ScrollTrigger.refresh();
       return;
     }
@@ -193,6 +218,7 @@ export function initMixerExperience({ mobile = false } = {}) {
   };
   soundBtn?.addEventListener('click', onSoundClick);
 
+  setEntry(introST.progress);
   update(0);
 
   return () => {
@@ -212,7 +238,7 @@ export function initMixerExperience({ mobile = false } = {}) {
       soundBtn.setAttribute('aria-pressed', 'false');
       if (soundLabel) soundLabel.textContent = soundBtn.dataset.labelOff ?? '';
     }
-    gsap.set(panels, { clearProps: 'opacity,transform' });
+    gsap.set([...panels, ...chrome], { clearProps: 'opacity,transform' });
     gsap.set(canvas, { clearProps: 'opacity,visibility' });
     section.classList.remove('is-enhanced');
   };
