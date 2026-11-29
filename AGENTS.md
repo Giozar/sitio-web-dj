@@ -6,6 +6,10 @@ This file provides guidance to AI coding agents (Claude Code, Codex, Cursor, etc
 
 "Sonido DJ" — a single-page cinematic marketing site for an event-production company (sound, DJ, lighting, video, special effects). Spanish (`es_MX`) is the default audience; the codebase is English-ready via i18n but only the Spanish page is currently built. Requires Node >= 22.22 (developed on Node 26 LTS), uses **pnpm**.
 
+## Documentation
+
+Detailed docs live in `docs/` (Spanish): start with `docs/README.md` (index) and `docs/ARCHITECTURE.md` (stack, data sources, animation lifecycle, 3D, responsive, rules), then read the file for the section you are touching in `docs/sections/` (intro + mascot, mixer, about, packages, contact, shell). Keep them up to date when you change behaviour, file names, tables or tunable values.
+
 ## Commands
 
 ```sh
