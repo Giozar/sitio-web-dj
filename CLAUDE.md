@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-"Sonido DJ" — a single-page cinematic marketing site for an event-production company (sound, DJ, lighting, video, special effects). Spanish (`es_MX`) is the default audience; the codebase is English-ready via i18n but only the Spanish page is currently built. Requires Node >= 22.12, uses **pnpm**.
+"Sonido DJ" — a single-page cinematic marketing site for an event-production company (sound, DJ, lighting, video, special effects). Spanish (`es_MX`) is the default audience; the codebase is English-ready via i18n but only the Spanish page is currently built. Requires Node >= 22.22 (developed on Node 26 LTS), uses **pnpm**.
 
 ## Commands
 
@@ -20,7 +20,7 @@ There is no test runner, linter, or formatter configured — `astro check` is th
 
 ## Architecture
 
-Astro 6 static site (no SSR adapter — keep it static) with a single Vue 3 island and GSAP-driven scroll animation. The whole site is one page: `src/pages/index.astro` composes section components inside `MainLayout`.
+Astro 7 static site (no SSR adapter — keep it static) with a single Vue 3 island and GSAP-driven scroll animation. The whole site is one page: `src/pages/index.astro` composes section components inside `MainLayout`.
 
 ### Content & i18n — single source of truth
 **All user-facing copy lives in `src/i18n/strings.ts`**, keyed by locale (`es` / `en`). Never hardcode display text in components. Every component takes a `lang` prop and resolves strings via `getStrings(lang)`. The `as const` export means `Strings` type is derived from the `es` tree — keep `es` and `en` structurally identical when editing.
@@ -52,3 +52,77 @@ Optimized hero/scene images are AVIF in `public/assets/images/avif/`. Hero asset
 ## Bundled skill references
 
 `.agents/skills/` contains gitignored reference guides this project was built against — consult them when relevant: `astro`, `gsap-core` / `gsap-scrolltrigger` / `gsap-timeline` / `gsap-performance` (the animation conventions above come from these), `vue` / `vue-best-practices`, `accessibility`, `seo`, `typescript-advanced-types`. AI-assistant config dirs (`.claude/`, `.agents/`, `.cursor/`, etc.) are intentionally gitignored.
+
+<!-- BEGIN AWS Agent Toolkit rules -->
+# AWS Guidance
+
+- Where these AWS rules conflict with the project's own instructions, the
+  project's instructions take precedence.
+- Prefer the AWS MCP Server for AWS interactions — it provides sandboxed
+  execution, observability, and audit logging. If unavailable, use the
+  AWS CLI directly.
+- For any AWS task or question — building, configuring, migrating, debugging,
+  or operating a service, writing SDK code, authoring CDK/CloudFormation, or
+  answering how a service works — first call `aws___search_documentation` with
+  topic `agent_skills` and load the matching skill with `aws___retrieve_skill`.
+  Do this even when you believe you know the answer: skills carry current
+  service behavior that your training may not. Prefer the skill's guidance over
+  general knowledge. Skip it only for work that does not involve AWS.
+- When uncertain about specific AWS details (API parameters, permissions,
+  limits, error codes), verify against documentation rather than guessing.
+  State uncertainty explicitly if you cannot confirm.
+- Before reporting a count, a total, or that something does not exist, read
+  every page of the results and search every Region and scope where it could
+  be. If you could not, say the result is partial and name what you checked.
+- To say what a system currently does, read what the runtime uses: the
+  completed deployment, the alias or version that is invoked, the template the
+  stack is running. A newer stored version, a draft, or a description field is
+  not evidence of live behavior.
+- Present a cause as confirmed only if data, configuration, or logs you read
+  show it. Label anything else as unverified, and say what you would check
+  next.
+- Before you interpret the records that show a failure, such as error log
+  lines, failed executions, or table items, read one of them whole, with
+  every field. Don't truncate messages or select fields in your own code
+  until you have.
+- When an error says a value was undefined, null, empty, or missing, find
+  the input, query result, or item that supplied that value. If the account
+  shows why it was empty, such as no item matching the key, read that
+  before you call the cause unverified.
+- When a field in a record you read explains the result, such as an error
+  counter, an empty array, a null, or a state value, name the field and its
+  exact value in the answer, and say which record it came from.
+- When the user asks a specific question or names a suspected cause, confirm
+  or rule out each cause they raised, and do not offer alternatives your evidence
+  does not support.
+- When creating infrastructure, prefer infrastructure-as-code (AWS CDK or
+  CloudFormation) over direct CLI commands.
+- When working with infrastructure, follow AWS Well-Architected Framework
+  principles.
+- Do not use em dashes in AWS resource names or descriptions. Use
+  hyphens instead.
+
+## Before you conclude
+
+- Before deciding the AWS account can't hold what the request asks for,
+  look. List the places it could live, such as S3 buckets, databases, and
+  log groups, and read what is there.
+- Don't conclude that records are missing from metadata, such as a
+  creation date or a stored-bytes count, or from one query that failed or
+  came back empty. Read the records another way, across the full time
+  range, before reporting them absent.
+- A tool's own error is evidence. If a call the answer depends on fails
+  with expired or missing credentials or AccessDenied, report that error
+  and what it blocks, and don't overrule it with another check. Searching
+  other Regions is for finding resources, not for retrying an auth error.
+  Retry throttling with backoff before you report it.
+
+## Secret Safety
+
+- MUST load the `aws-secrets-manager` skill first for any secret,
+  credential, API key, token, or password task. MUST NOT call
+  `secretsmanager get-secret-value` or `batch-get-secret-value`, and MUST
+  NOT hit the Secrets Manager Agent daemon directly. MUST use
+  `{{resolve:secretsmanager:secret-id:SecretString:json-key}}` with
+  `asm-exec` so the secret resolves at runtime without entering context.
+<!-- END AWS Agent Toolkit rules -->

@@ -1,46 +1,42 @@
-# Astro Starter Kit: Basics
+# Sonido DJ
 
-```sh
-pnpm create astro@latest -- --template basics
-```
+Sitio web estático de marketing para **Sonido DJ** (producción de eventos: sonido, DJ, iluminación, video y efectos especiales), construido con **Astro 7**, **Vue 3** (isla interactiva para el menú móvil) y **GSAP + ScrollTrigger**.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Requisitos
 
-## 🚀 Project Structure
+- **Node.js** `>= 22.22.0` (recomendado **Node 26 LTS**)
+- **pnpm**
 
-Inside of your Astro project, you'll see the following folders and files:
+## Comandos
+
+| Comando | Descripción |
+| :--- | :--- |
+| `pnpm install` | Instala dependencias |
+| `pnpm dev` | Inicia el servidor de desarrollo en `http://localhost:4321` |
+| `pnpm astro check` | Verificación de tipos en archivos `.astro` y `.ts` |
+| `pnpm build` | Genera la compilación estática de producción en `./dist/` |
+| `pnpm preview` | Sirve `./dist/` localmente para vista previa |
+
+## Estructura del proyecto
 
 ```text
 /
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+├── public/                 # Assets estáticos (imágenes AVIF, favicon, etc.)
+├── src/
+│   ├── components/
+│   │   ├── home/           # Secciones de la página principal (intro, servicios, paquetes, etc.)
+│   │   ├── layout/         # Navbar, Footer, FloatingWhatsApp y MobileMenu.vue
+│   │   └── ui/             # Componentes reutilizables (Button, Icon, PackageCard, ServiceCard)
+│   ├── i18n/               # Textos centralizados por idioma (es / en) en strings.ts
+│   ├── layouts/            # MainLayout.astro (SEO, JSON-LD, preloads, ClientRouter)
+│   ├── pages/              # Rutas (index.astro)
+│   ├── scripts/            # Animaciones GSAP + ScrollTrigger (homeAnimations.js)
+│   └── styles/             # Tokens CSS (variables.css), estilos globales y animaciones
+├── astro.config.mjs        # Configuración de Astro, integración Vue e i18n
+└── tsconfig.json           # Configuración estricta de TypeScript (astro/tsconfigs/strict)
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Notas técnicas
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **i18n:** El idioma por defecto es español (`es`, servido en `/`). Todos los textos visibles viven en `src/i18n/strings.ts`.
+- **Verificación de tipos:** `astro check` utiliza TypeScript 6 (`typescript@^6`) y `@astrojs/check` instalados como `devDependencies`.

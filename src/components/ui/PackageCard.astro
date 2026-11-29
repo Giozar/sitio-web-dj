@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 interface Props {
   name: string;
   tagline: string;
-  features: string[];
+  features: readonly string[];
   cta: string;
   recommended: boolean;
   recommendedLabel: string;
@@ -33,7 +33,7 @@ const { name, tagline, features, cta, recommended, recommendedLabel } = Astro.pr
   <ul class="package-card__features" role="list">
     {features.map((f) => (
       <li class="package-card__feature">
-        <Icon name="check" size={16} class="package-card__check" aria-hidden="true" />
+        <Icon name="check" size={16} class="package-card__check" aria-hidden={true} />
         <span>{f}</span>
       </li>
     ))}
