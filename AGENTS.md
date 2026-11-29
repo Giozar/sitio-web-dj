@@ -51,7 +51,7 @@ Optimized hero/scene images are AVIF in `public/assets/images/avif/`. Hero asset
 
 ## Bundled skill references
 
-Project-scoped skills live in `.agents/skills/` (the cross-agent standard location; not global). The folder is gitignored, so it is local to each machine — `.agents/skills/README.md` lists every skill's source repo and commit so it can be recreated. Read the matching `SKILL.md` before working in its area:
+Project-scoped skills live in `.agents/skills/` (the cross-agent standard location; not global). The folder is gitignored, so it is local to each machine — `.agents/skills/README.md` lists every skill's source repo and commit so it can be recreated. `.claude/skills` is a symlink to `../.agents/skills` so Claude Code loads the same skills; always add or edit skills in `.agents/skills`, never in `.claude/skills`. Read the matching `SKILL.md` before working in its area:
 
 - **Framework:** `astro`, `vue-best-practices`.
 - **Animation:** `gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-performance` (the animation conventions above come from these), `gsap-plugins`, `gsap-utils`, `gsap-frameworks`.
