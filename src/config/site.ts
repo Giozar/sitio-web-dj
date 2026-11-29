@@ -25,6 +25,10 @@ const DEFAULTS = {
   email: 'info@sonidodj.mx',
   instagram: '#',
   facebook: '#',
+  // Site developer credit (footer)
+  devName: '', // empty: the e-mail is shown instead
+  devUrl: '',
+  devEmail: 'dev@sonidodj.mx',
 };
 
 const name = read('PUBLIC_SITE_NAME', DEFAULTS.name);
@@ -46,6 +50,19 @@ const social = [
   href: string;
 }[];
 
+/** Developer credit for the footer. Shows the name, or the e-mail when there
+ *  is no name. The link goes to the URL, or to the e-mail if there is no URL.
+ *  `none` as the name hides the credit. */
+const devName = read('PUBLIC_DEV_NAME', DEFAULTS.devName);
+const devUrl = read('PUBLIC_DEV_URL', DEFAULTS.devUrl);
+const devEmail = read('PUBLIC_DEV_EMAIL', DEFAULTS.devEmail);
+const developer = {
+  show: devName.toLowerCase() !== 'none' && Boolean(devName || devEmail),
+  name: devName || devEmail,
+  href: devUrl ? devUrl : devEmail ? `mailto:${devEmail}` : '',
+  external: Boolean(devUrl),
+};
+
 export const site = {
   name,
   url,
@@ -64,6 +81,7 @@ export const site = {
     href: `mailto:${email}`,
   },
   social,
+  developer,
   /** Real profile URLs only (for schema.org `sameAs`) */
   socialUrls: social.map((s) => s.href).filter((h) => /^https?:\/\//.test(h)),
 } as const;

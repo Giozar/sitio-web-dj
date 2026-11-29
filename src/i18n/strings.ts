@@ -186,6 +186,7 @@ export const strings = {
       nav: ['Servicios', 'Nosotros', 'Paquetes', 'Contacto'],
       copyright: `© ${year} ${site.name}. Todos los derechos reservados.`,
       socialLabel: 'Síguenos',
+      developedBy: 'Sitio desarrollado por',
     },
   },
 
@@ -281,6 +282,7 @@ export const strings = {
       nav: ['Services', 'About', 'Packages', 'Contact'],
       copyright: `© ${year} ${site.name}. All rights reserved.`,
       socialLabel: 'Follow us',
+      developedBy: 'Website by',
     },
   },
 } as const;

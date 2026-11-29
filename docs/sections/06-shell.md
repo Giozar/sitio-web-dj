@@ -35,6 +35,12 @@
 - Contacto: `site.phone` y `site.email`.
 - Redes: `site.social`. Cada una sale de `PUBLIC_INSTAGRAM_URL` / `PUBLIC_FACEBOOK_URL`; con `none` se oculta.
 - Copyright: `strings.footer.copyright`, con el año calculado en el build.
+- **Crédito del desarrollador** (abajo, a la derecha; centrado en móvil): "{`strings.footer.developedBy`} {nombre}", con datos de `site.developer`:
+  - `PUBLIC_DEV_NAME` (por defecto vacío → se muestra el correo). Con `none` se oculta el crédito.
+  - `PUBLIC_DEV_URL`: si existe, el nombre enlaza ahí (pestaña nueva).
+  - `PUBLIC_DEV_EMAIL` (por defecto `dev@sonidodj.mx`): se muestra si no hay nombre, y es el enlace (`mailto:`) si no hay URL.
+  - Sin URL ni correo, el nombre es texto plano.
+  - Estilo: `.footer__dev*` (subrayado neón al pasar el mouse).
 
 ## WhatsApp flotante
 
@@ -48,7 +54,8 @@ Copia `.env.example` a `.env` y edita:
 
 ```
 PUBLIC_SITE_NAME, PUBLIC_SITE_URL, PUBLIC_PHONE, PUBLIC_WHATSAPP,
-PUBLIC_EMAIL, PUBLIC_INSTAGRAM_URL, PUBLIC_FACEBOOK_URL
+PUBLIC_EMAIL, PUBLIC_INSTAGRAM_URL, PUBLIC_FACEBOOK_URL,
+PUBLIC_DEV_NAME, PUBLIC_DEV_URL, PUBLIC_DEV_EMAIL
 ```
 
 Lo que falte o esté vacío toma el valor por defecto de `src/config/site.ts`. Después reinicia `pnpm dev` o vuelve a compilar.
