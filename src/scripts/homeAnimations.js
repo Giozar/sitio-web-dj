@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initMixerExperience } from './mixer/mixerExperience.js';
+import { initPackagesCarousel } from './packages/packagesCarousel.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -311,6 +312,8 @@ function initHomeAnimations() {
       // ── #servicios: scroll-driven 3D mixer (lazy-loads Three.js) ──
       // Created before the triggers below so they measure the tall layout.
       const cleanupMixer = initMixerExperience({ mobile: Boolean(isMobile) });
+      // ── #paquetes: CD-case deck (shuffles on scroll, opens on click) ──
+      const cleanupPackages = initPackagesCarousel();
 
       // ── Navbar: more opaque after scrolling past hero ─────
       ScrollTrigger.create({
@@ -444,6 +447,7 @@ function initHomeAnimations() {
       // Cleanup function returned to matchMedia (called automatically on revert)
       return () => {
         cleanupMixer();
+        cleanupPackages();
         ScrollTrigger.getAll().forEach(st => st.kill());
       };
     }

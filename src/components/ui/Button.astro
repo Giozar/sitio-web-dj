@@ -4,9 +4,11 @@ interface Props {
   href?: string;
   type?: 'button' | 'submit' | 'reset';
   class?: string;
+  /** Extra data-* attributes are passed through to the element */
+  [key: `data-${string}`]: string | undefined;
 }
 
-const { variant = 'primary', href, type = 'button', class: className } = Astro.props;
+const { variant = 'primary', href, type = 'button', class: className, ...rest } = Astro.props;
 const Tag = href ? 'a' : 'button';
 ---
 
@@ -14,6 +16,7 @@ const Tag = href ? 'a' : 'button';
   href={href}
   type={href ? undefined : type}
   class:list={['btn', `btn--${variant}`, className]}
+  {...rest}
 >
   <slot />
 </Tag>

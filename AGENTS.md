@@ -46,12 +46,20 @@ i18n routing (`astro.config.mjs`): `defaultLocale: 'es'` with `prefixDefaultLoca
 - Progressive enhancement: the markup is a static, readable list; JS adds `.is-enhanced` for the 3D layout. With no JS, reduced motion, no WebGL or a scene error it stays a list.
 - The 7 services, the 7 sounds and the 7 rows of each table must stay in the same order.
 
+### The CD-case deck (`#paquetes`)
+`src/components/home/PackagesSection.astro` renders each package as a CSS 3D jewel case (cover art on the lid, tracklist of features inside it, disc and CTA in the tray). `src/scripts/packages/packagesCarousel.js` is called from `homeAnimations.js` like the mixer and returns its cleanup.
+- A sticky stage with one scrubbed timeline shuffles the deck like cards in hand: the front case swings out sideways and tucks behind. Sideways trackpad scroll and horizontal swipes also move it.
+- Clicking the front case opens the lid (hinge on the left; on the top in portrait/mobile). Scrolling away, Escape, "Close" or a click outside closes it. The inside is `inert` while closed.
+- The deck itself is flat (`perspective` only); each case is its own `preserve-3d` context, ordered by z-index. Never put `opacity`, `filter` or `overflow` on `.case` or `.case__lid`: they flatten the 3D. Dimming uses the `.case__shade` layer.
+- Each CTA pre-fills the contact message with the package name (`packages.interestMessage`).
+- Without JS or with reduced motion it is a static row of open cases.
+
 ### Styling — design tokens
 Global CSS only (no Tailwind/CSS modules). `src/styles/variables.css` defines all design tokens as CSS custom properties (neon purple/pink/blue palette, gradients, glows, glass surfaces, `clamp()`-based fluid typography, `--nav-height`). Use these tokens rather than literal values. Loaded order in `MainLayout`: `global.css` then `animations.css`; `variables.css` is imported by `global.css`.
 
 ### Layouts & components
 - `src/layouts/MainLayout.astro` — `<head>` with full SEO (canonical, hreflang, OpenGraph/Twitter, `LocalBusiness` JSON-LD), hero image preloads, skip link, `ClientRouter`. `Layout.astro` is the unused Astro starter default.
-- `src/components/home/*` — page sections. `src/components/ui/*` — reusable bits (Button, ServiceCard, etc.). `src/components/layout/*` — Navbar, Footer, FloatingWhatsApp, and `MobileMenu.vue` (the only Vue island).
+- `src/components/home/*` — page sections. `src/components/ui/*` — reusable bits (Button, Stat as an EQ channel, Icon). `src/components/layout/*` — Navbar, Footer, FloatingWhatsApp, and `MobileMenu.vue` (the only Vue island).
 - Section anchor IDs are Spanish (`#inicio`, `#servicios`, `#nosotros`, `#paquetes`, `#contacto`) and are referenced by both nav links and ScrollTriggers — renaming one requires updating both.
 
 ### Assets
