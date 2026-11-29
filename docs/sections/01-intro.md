@@ -46,6 +46,17 @@ El timeline (`homeAnimations.js`, `scrub: 1.2`) divide el progreso en `unit = 1/
 
 En `onUpdate` del timeline: navbar y WhatsApp flotante aparecen al 85 %, la escena 7 recibe clics desde el 87 %, la mascota solo renderiza con progreso < 10 %.
 
+## Botón "Saltar la intro"
+
+Flecha circular debajo del título inicial (`button.scene-skip`, etiqueta accesible `strings.scene.s1.skip`). Al tocarla, la página baja sola hasta la escena de marca, donde "Sonido DJ" ya se ve y aparece la navbar.
+
+- Lógica en `homeAnimations.js` (`onSkip`): calcula el scroll del punto `SKIP_TO = unit * 6.5` dentro del timeline (`st.start + (SKIP_TO / tl.duration()) * (st.end - st.start)`) y lo recorre con **GSAP ScrollToPlugin** (`duration: 2.2`, `power2.inOut`).
+- `autoKill: true`: si la persona hace scroll durante el recorrido, se detiene y le devuelve el control.
+- Durante el recorrido desactiva temporalmente `scroll-behavior: smooth` del `<html>` (si no, choca con el `scrollTo` por cuadro) y lo restaura al terminar o al interrumpirse.
+- Se desvanece junto con la escena 1. Necesita `pointer-events: auto` porque `.scene-content` los desactiva.
+
+Editar: destino → `SKIP_TO`; velocidad → `duration`; tamaño y estilo → `.scene-skip` en `IntroExperience.astro` (con versiones para pantallas bajas y celular horizontal); la animación de la flecha → `scene-skip-bob`.
+
 ### Editar una escena
 
 - Texto → `strings.ts` (`scene.sN`).

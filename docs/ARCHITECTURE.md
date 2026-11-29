@@ -156,6 +156,7 @@ Usar `svh` para alturas de pantalla (barras del navegador móvil). Los inputs de
 
 ## 11. Reglas para agentes
 
+0. **Documentación sincronizada (obligatorio):** todo cambio, agregado o modificación se documenta en el mismo trabajo, **solo en su documento**: una sección → su archivo en `docs/sections/`; algo transversal → este archivo. Sin duplicar información entre documentos (enlaza al que corresponde). Un cambio sin documentar no está terminado.
 1. Lee la sección correspondiente en `docs/sections/` antes de editar.
 2. No hardcodees textos, datos del negocio ni colores (sección 4).
 3. Respeta el ciclo de vida (sección 5) y la mejora progresiva (sección 6).

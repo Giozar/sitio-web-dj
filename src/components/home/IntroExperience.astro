@@ -103,6 +103,13 @@ const s = t.scene;
       </p>
       <p class="scene-tag scene-tag--scroll">{s.s1.sub}</p>
       <h1 class="scene-headline scene-headline--s1">{s.s1.tagline}</h1>
+      <!-- Skips the first scroll: glides to the brand scene (homeAnimations.js) -->
+      <button type="button" class="scene-skip" aria-label={s.s1.skip} title={s.s1.skip}>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" />
+          <path d="M6 4l6 6 6-6" opacity="0.45" />
+        </svg>
+      </button>
     </div>
 
     <!-- Scene 2: Welcome text -->
@@ -666,6 +673,47 @@ const s = t.scene;
   to { opacity: 1; letter-spacing: 0.3em; filter: blur(0); }
 }
 
+.scene-skip {
+  /* .scene-content ignores pointer events; the button needs them */
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-top: var(--space-8);
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(5, 3, 15, 0.5);
+  color: var(--color-white);
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(155, 48, 255, 0.35);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.scene-skip svg {
+  animation: scene-skip-bob 1.6s ease-in-out infinite;
+}
+
+.scene-skip:hover {
+  border-color: var(--color-pink-neon);
+  box-shadow: 0 0 24px rgba(255, 0, 200, 0.5);
+}
+
+.scene-skip:active {
+  transform: scale(0.94);
+}
+
+.scene-skip:focus-visible {
+  outline: 2px solid var(--color-pink-neon);
+  outline-offset: 4px;
+}
+
+@keyframes scene-skip-bob {
+  0%, 100% { translate: 0 -2px; }
+  50% { translate: 0 3px; }
+}
+
 .scene-tag {
   font-family: var(--font-sans);
   font-size: var(--text-xs);
@@ -1034,6 +1082,12 @@ const s = t.scene;
     padding-bottom: 7vh;
   }
 
+  .scene-skip {
+    width: 42px;
+    height: 42px;
+    margin-top: var(--space-3);
+  }
+
   .scene-headline--s1 {
     font-size: clamp(1.9rem, 10vh, 3rem);
     max-width: 20ch;
@@ -1093,7 +1147,13 @@ const s = t.scene;
   }
 
   .scene-content--s1 {
-    padding-bottom: 11vh;
+    padding-bottom: 9vh;
+  }
+
+  .scene-skip {
+    width: 46px;
+    height: 46px;
+    margin-top: var(--space-5);
   }
 
   .scene-headline--s1 {

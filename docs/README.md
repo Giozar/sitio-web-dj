@@ -12,6 +12,8 @@ Guía para personas y agentes de IA que trabajen en este sitio. Empieza por la a
 | [sections/05-contact.md](sections/05-contact.md) | `#contacto`: WhatsApp y formulario |
 | [sections/06-shell.md](sections/06-shell.md) | Layout, SEO, navbar, menú móvil, footer, botón flotante de WhatsApp |
 
+**Regla obligatoria — documentación sincronizada:** todo cambio, agregado o modificación en el sitio se refleja en `docs/` en el mismo trabajo, **solo en el documento que le corresponde**: lo de una sección en su archivo de `docs/sections/`; lo transversal (stack, carpetas, fuentes de datos, ciclo de vida de animaciones, responsivo general, reglas) en `ARCHITECTURE.md`. No dupliques la información en otros documentos; si otro documento la necesita, enlaza al correspondiente. Un cambio sin su documentación no está terminado.
+
 Reglas rápidas (detalle en [ARCHITECTURE.md](ARCHITECTURE.md#reglas-para-agentes)):
 
 - Textos visibles → `src/i18n/strings.ts` (español e inglés con la misma estructura).

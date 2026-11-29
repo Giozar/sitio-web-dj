@@ -30,6 +30,7 @@ export const strings = {
       s1: {
         tagline: 'Tu evento comienza aquí.',
         sub: 'Desplázate para entrar',
+        skip: 'Saltar la intro',
       },
       s2: {
         headline: 'Bienvenido al evento de tus sueños.',
@@ -205,7 +206,7 @@ export const strings = {
       menuClose: 'Close menu',
     },
     scene: {
-      s1: { tagline: 'Your event begins here.', sub: 'Scroll to enter' },
+      s1: { tagline: 'Your event begins here.', sub: 'Scroll to enter', skip: 'Skip the intro' },
       s2: { headline: 'Welcome to the event of your dreams.', sub: 'Where every light, every sound, and every moment comes alive.' },
       s3: { headline: 'Spontaneous moments.', sub: 'The perfect soundtrack to celebrate your way, with the people who matter most.', tag: 'Private celebration' },
       s4: { headline: 'A night you will remember forever.', sub: 'We create the perfect atmosphere for a quinceañera celebration that feels completely unique.', tag: 'Quinceañeras' },

@@ -8,7 +8,9 @@ This file provides guidance to AI coding agents (Claude Code, Codex, Cursor, etc
 
 ## Documentation
 
-Detailed docs live in `docs/` (Spanish): start with `docs/README.md` (index) and `docs/ARCHITECTURE.md` (stack, data sources, animation lifecycle, 3D, responsive, rules), then read the file for the section you are touching in `docs/sections/` (intro + mascot, mixer, about, packages, contact, shell). Keep them up to date when you change behaviour, file names, tables or tunable values.
+Detailed docs live in `docs/` (Spanish): start with `docs/README.md` (index) and `docs/ARCHITECTURE.md` (stack, data sources, animation lifecycle, 3D, responsive, rules), then read the file for the section you are touching in `docs/sections/` (intro + mascot, mixer, about, packages, contact, shell).
+
+**Mandatory:** every change, addition or modification must be reflected in `docs/` as part of the same task, **only in its own document**: section work → that section's file in `docs/sections/`; cross-cutting changes (stack, folders, data sources, animation lifecycle, global responsive rules, agent rules) → `docs/ARCHITECTURE.md`. Do not duplicate content across documents; link instead. A change without its docs update is not done.
 
 ## Commands
 

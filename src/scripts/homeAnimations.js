@@ -1,10 +1,11 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { initMixerExperience } from './mixer/mixerExperience.js';
 import { initPackagesCarousel } from './packages/packagesCarousel.js';
 import { initHeroMascot } from './mascot/heroMascot.js';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 // Global defaults per gsap-core skill
 gsap.defaults({ ease: 'power2.out' });
@@ -83,6 +84,10 @@ function initHomeAnimations() {
       // Use autoAlpha instead of opacity — sets visibility:hidden at 0, prevents ghost clicks
       gsap.set([s2Content, s3Content, s4Content, s5Content, s6Content, s7Content], { autoAlpha: 0 });
       gsap.set([s3People, s4People, s5People, s6People], { autoAlpha: 0 });
+
+      // ── Skip-intro arrow: glide to the brand scene (navbar appears there) ──
+      // Defined here, wired after the timeline exists (below).
+      const skipBtn = experience.querySelector('.scene-skip');
 
       // ── Hero DJ mascot (3D, lazy-loaded after page load) ──
       const mascot = initHeroMascot();
@@ -317,6 +322,26 @@ function initHomeAnimations() {
         );
       }
 
+      // Brand scene point: 6.5 units → "Sonido DJ" almost fully in, navbar on
+      const SKIP_TO = unit * 6.5;
+      const onSkip = () => {
+        const st = tl.scrollTrigger;
+        if (!st) return;
+        const y = st.start + (SKIP_TO / tl.duration()) * (st.end - st.start);
+        // CSS smooth scrolling would fight the per-frame scrollTo: pause it
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        gsap.to(window, {
+          scrollTo: { y, autoKill: true }, // the user's own scroll interrupts it
+          duration: 2.2,
+          ease: 'power2.inOut',
+          onComplete: () => (root.style.scrollBehavior = prev),
+          onInterrupt: () => (root.style.scrollBehavior = prev),
+        });
+      };
+      skipBtn?.addEventListener('click', onSkip);
+
       // ── #servicios: scroll-driven 3D mixer (lazy-loads Three.js) ──
       // Created before the triggers below so they measure the tall layout.
       const cleanupMixer = initMixerExperience({ mobile: Boolean(isMobile) });
@@ -459,6 +484,7 @@ function initHomeAnimations() {
 
       // Cleanup function returned to matchMedia (called automatically on revert)
       return () => {
+        skipBtn?.removeEventListener('click', onSkip);
         mascot.cleanup();
         cleanupMixer();
         cleanupPackages();
