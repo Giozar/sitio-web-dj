@@ -51,7 +51,16 @@ Optimized hero/scene images are AVIF in `public/assets/images/avif/`. Hero asset
 
 ## Bundled skill references
 
-`.agents/skills/` contains gitignored reference guides this project was built against — consult them when relevant: `astro`, `gsap-core` / `gsap-scrolltrigger` / `gsap-timeline` / `gsap-performance` (the animation conventions above come from these), `vue` / `vue-best-practices`, `accessibility`, `seo`, `typescript-advanced-types`. AI-assistant config dirs (`.claude/`, `.agents/`, `.cursor/`, etc.) are intentionally gitignored.
+Project-scoped skills live in `.agents/skills/` (the cross-agent standard location; not global). The folder is gitignored, so it is local to each machine — `.agents/skills/README.md` lists every skill's source repo and commit so it can be recreated. Read the matching `SKILL.md` before working in its area:
+
+- **Framework:** `astro`, `vue-best-practices`.
+- **Animation:** `gsap-core`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-performance` (the animation conventions above come from these), `gsap-plugins`, `gsap-utils`, `gsap-frameworks`.
+- **3D / WebGL (Three.js):** `threejs-fundamentals`, `threejs-loaders`, `threejs-asset-pipeline`, `threejs-interaction`, `threejs-lighting`, `threejs-materials`, `threejs-animation`, `threejs-geometry`, `threejs-textures`, `threejs-shaders`, `threejs-postprocessing`, `threejs-performance`.
+- **Interactive 3D patterns (Meng To):** `3d-feature-objects`, `hover-particle-dissolve`, `3d-orbit-inspect-demo`, `webgl-3d-object`, `add-mouse-driven-orbit`, `scroll-scrubbed-object-handoff`, `3d-retina-resolution`, `gradient-border-flashlight`. Several include a `demo/` folder with a working reference.
+- **Design quality / anti-"AI look":** `no-ai-design-slop`, `audit-ai-design-slop`, `emil-design-eng`, `web-design-guidelines`.
+- **Web quality:** `accessibility`, `seo`, `performance`, `core-web-vitals`.
+
+When adding 3D, integrate it with the existing GSAP/ScrollTrigger setup and the View Transitions lifecycle described above (dispose renderers, geometries and textures on `astro:before-swap`), and respect `prefers-reduced-motion`. AI-assistant config dirs (`.claude/`, `.agents/`, `.cursor/`, etc.) are intentionally gitignored.
 
 <!-- BEGIN AWS Agent Toolkit rules -->
 # AWS Guidance
