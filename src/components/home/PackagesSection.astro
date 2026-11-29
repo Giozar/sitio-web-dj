@@ -10,6 +10,7 @@
  * `.is-enhanced` and takes over (see homeAnimations.js).
  */
 import Button from '../ui/Button.astro';
+import { site } from '../../config/site';
 import type { Lang } from '../../i18n/strings';
 import { getStrings } from '../../i18n/strings';
 
@@ -94,7 +95,7 @@ const ACCENTS = [
               <div class="case__lid">
                 <div class="case__cover">
                   <div class="case__cover-top">
-                    <span>Sonido DJ</span>
+                    <span>{site.name}</span>
                     <span>{p.volumeLabel} {pad(i + 1)}</span>
                   </div>
                   <span class="case__cover-num" aria-hidden="true">{pad(i + 1)}</span>

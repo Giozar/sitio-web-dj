@@ -2,6 +2,7 @@
 import type { Lang } from '../../i18n/strings';
 import { getStrings } from '../../i18n/strings';
 import Button from '../ui/Button.astro';
+import { site } from '../../config/site';
 
 interface Props {
   lang?: Lang;
@@ -177,9 +178,9 @@ const s = t.scene;
     <!-- Scene 7: Brand reveal -->
     <div class="scene-content scene-content--s7" id="scene-content-s7">
       <div class="brand-reveal">
-        <div class="brand-wordmark" aria-label="Sonido DJ">
-          <span class="brand-wordmark__text">Sonido DJ</span>
-          <span class="brand-wordmark__glow" aria-hidden="true">Sonido DJ</span>
+        <div class="brand-wordmark" aria-label={site.name}>
+          <span class="brand-wordmark__text">{site.name}</span>
+          <span class="brand-wordmark__glow" aria-hidden="true">{site.name}</span>
         </div>
         <p class="scene-headline scene-headline--tagline">{s.s7.headline}</p>
         <div class="brand-ctas">

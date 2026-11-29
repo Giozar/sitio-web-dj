@@ -1,20 +1,20 @@
 ---
 import type { Lang } from '../../i18n/strings';
 import { getStrings } from '../../i18n/strings';
+import { site } from '../../config/site';
 
 interface Props {
   lang?: Lang;
-  phone?: string;
 }
 
-const { lang = 'es', phone = '521234567890' } = Astro.props;
+const { lang = 'es' } = Astro.props;
 const t = getStrings(lang);
 ---
 
 <a
   id="floating-whatsapp"
   class="fab-whatsapp"
-  href={`https://wa.me/${phone}`}
+  href={site.whatsapp.href}
   target="_blank"
   rel="noopener noreferrer"
   aria-label={t.contact.whatsapp}

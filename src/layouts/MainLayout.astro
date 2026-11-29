@@ -4,6 +4,7 @@ import '../styles/animations.css';
 import { ClientRouter } from 'astro:transitions';
 import type { Lang } from '../i18n/strings';
 import { getStrings } from '../i18n/strings';
+import { site } from '../config/site';
 
 interface Props {
   lang?: Lang;
@@ -22,7 +23,35 @@ const {
 const t = getStrings(lang);
 const pageTitle = title ?? t.seo.title;
 const pageDesc = description ?? t.seo.description;
-const canonical = Astro.url.href;
+const canonical = new URL(Astro.url.pathname, `${site.url}/`).href;
+// Social previews need absolute image URLs
+const ogImageUrl = new URL(ogImage, `${site.url}/`).href;
+
+// LocalBusiness structured data, built from src/config/site.ts
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  description:
+    'Producción de eventos profesionales: sonido, iluminación, DJ, pantallas LED, video y efectos especiales para quinceañeras, bodas, fiestas privadas y eventos corporativos.',
+  url: site.url,
+  telephone: `+${site.whatsapp.number}`,
+  email: site.email.address,
+  image: ogImageUrl,
+  priceRange: '$$',
+  address: { '@type': 'PostalAddress', addressCountry: 'MX' },
+  sameAs: site.socialUrls,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios de producción de eventos',
+    itemListElement: [
+      'Sonido profesional y DJ',
+      'Iluminación de eventos',
+      'Pantallas LED y video',
+      'Efectos especiales',
+    ].map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+  },
+};
 const skipLabel = lang === 'es' ? 'Ir al contenido principal' : 'Skip to main content';
 ---
 
@@ -47,16 +76,16 @@ const skipLabel = lang === 'es' ? 'Ir al contenido principal' : 'Skip to main co
     <meta property="og:type" content="website" />
     <meta property="og:title" content={t.seo.ogTitle} />
     <meta property="og:description" content={pageDesc} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'es' ? 'es_MX' : 'en_US'} />
-    <meta property="og:site_name" content="Sonido DJ" />
+    <meta property="og:site_name" content={site.name} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={t.seo.ogTitle} />
     <meta name="twitter:description" content={pageDesc} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -69,34 +98,8 @@ const skipLabel = lang === 'es' ? 'Ir al contenido principal' : 'Skip to main co
     <link rel="preload" as="image" href="/assets/images/avif/background.avif" />
     <link rel="preload" as="image" href="/assets/images/avif/entrada.avif" />
 
-    <!-- LocalBusiness schema — fill url/telephone when domain is known -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Sonido DJ",
-        "description": "Producción de eventos profesionales: sonido, iluminación, DJ, pantallas LED, video y efectos especiales para quinceañeras, bodas, fiestas privadas y eventos corporativos.",
-        "url": "https://sonidodj.mx",
-        "telephone": "",
-        "image": "/assets/images/avif/prototipo.avif",
-        "priceRange": "$$",
-        "address": {
-          "@type": "PostalAddress",
-          "addressCountry": "MX"
-        },
-        "sameAs": [],
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Servicios de producción de eventos",
-          "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sonido profesional y DJ" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Iluminación de eventos" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pantallas LED y video" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Efectos especiales" } }
-          ]
-        }
-      }
-    </script>
+    <!-- LocalBusiness schema (data from src/config/site.ts) -->
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
     <ClientRouter />
   </head>

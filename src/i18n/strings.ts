@@ -1,17 +1,21 @@
+import { site } from '../config/site';
+
 export type Lang = 'es' | 'en';
+
+const year = new Date().getFullYear();
 
 export const strings = {
   es: {
     /* SEO */
     seo: {
-      title: 'Sonido DJ | Sonido, Iluminación y Producción de Eventos',
+      title: `${site.name} | Sonido, Iluminación y Producción de Eventos`,
       description: 'Sonido profesional, DJ, iluminación, video, pantallas y efectos especiales para quinceañeras, bodas, celebraciones privadas y eventos corporativos.',
-      ogTitle: 'Sonido DJ — Tu evento comienza aquí',
+      ogTitle: `${site.name} — Tu evento comienza aquí`,
     },
 
     /* Navbar */
     nav: {
-      brand: 'Sonido DJ',
+      brand: site.name,
       services: 'Servicios',
       about: 'Nosotros',
       packages: 'Paquetes',
@@ -82,7 +86,7 @@ export const strings = {
       sectionLabel: 'Quiénes somos',
       title: 'No producimos eventos. Creamos experiencias.',
       channelLabel: 'CH',
-      desc: 'En Sonido DJ combinamos tecnología, música, iluminación y creatividad para transformar cada celebración en una experiencia memorable. Adaptamos cada producción a la personalidad, el estilo y las necesidades de cada cliente.',
+      desc: `En ${site.name} combinamos tecnología, música, iluminación y creatividad para transformar cada celebración en una experiencia memorable. Adaptamos cada producción a la personalidad, el estilo y las necesidades de cada cliente.`,
       stats: [
         // max = full scale of the EQ bar: the bar fills value / max (e.g. 50 / 60 = 83%)
         { value: 50, suffix: '+', label: 'Eventos producidos', max: 60 },
@@ -174,22 +178,22 @@ export const strings = {
 
     /* Footer */
     footer: {
-      brand: 'Sonido DJ',
+      brand: site.name,
       tagline: 'Hacemos que tu evento suene, luzca y se sienta inolvidable.',
       nav: ['Servicios', 'Nosotros', 'Paquetes', 'Contacto'],
-      copyright: '© 2025 Sonido DJ. Todos los derechos reservados.',
+      copyright: `© ${year} ${site.name}. Todos los derechos reservados.`,
       socialLabel: 'Síguenos',
     },
   },
 
   en: {
     seo: {
-      title: 'Sonido DJ | Sound, Lighting and Event Production',
+      title: `${site.name} | Sound, Lighting and Event Production`,
       description: 'Professional sound, DJ, lighting, video, screens and special effects for quinceañeras, weddings, private celebrations and corporate events.',
-      ogTitle: 'Sonido DJ — Your event starts here',
+      ogTitle: `${site.name} — Your event starts here`,
     },
     nav: {
-      brand: 'Sonido DJ',
+      brand: site.name,
       services: 'Services',
       about: 'About',
       packages: 'Packages',
@@ -228,7 +232,7 @@ export const strings = {
       sectionLabel: 'Who we are',
       title: 'We don\'t produce events. We create experiences.',
       channelLabel: 'CH',
-      desc: 'At Sonido DJ we combine technology, music, lighting and creativity to transform every celebration into an unforgettable experience. We adapt every production to the personality, style and needs of each client.',
+      desc: `At ${site.name} we combine technology, music, lighting and creativity to transform every celebration into an unforgettable experience. We adapt every production to the personality, style and needs of each client.`,
       stats: [
         { value: 500, suffix: '+', label: 'Events produced', max: 600 },
         { value: 10, suffix: '+', label: 'Years of experience', max: 12 },
@@ -267,10 +271,10 @@ export const strings = {
       },
     },
     footer: {
-      brand: 'Sonido DJ',
+      brand: site.name,
       tagline: 'We make your event sound, look, and feel unforgettable.',
       nav: ['Services', 'About', 'Packages', 'Contact'],
-      copyright: '© 2025 Sonido DJ. All rights reserved.',
+      copyright: `© ${year} ${site.name}. All rights reserved.`,
       socialLabel: 'Follow us',
     },
   },

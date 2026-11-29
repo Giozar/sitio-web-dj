@@ -2,6 +2,7 @@
 import Icon from '../ui/Icon.astro';
 import type { Lang } from '../../i18n/strings';
 import { getStrings } from '../../i18n/strings';
+import { site } from '../../config/site';
 
 interface Props {
   lang?: Lang;
@@ -12,10 +13,6 @@ const t = getStrings(lang);
 
 const navHrefs = ['#servicios', '#nosotros', '#paquetes', '#contacto'];
 
-const socials = [
-  { icon: 'instagram', href: '#', label: 'Instagram' },
-  { icon: 'facebook', href: '#', label: 'Facebook' },
-];
 ---
 
 <footer class="footer">
@@ -39,22 +36,22 @@ const socials = [
 
     <div class="footer__contact">
       <p class="footer__contact-title">Contacto</p>
-      <a href="tel:+521234567890" class="footer__link footer__link--contact">
+      <a href={site.phone.href} class="footer__link footer__link--contact">
         <Icon name="phone" size={15} />
-        +52 (123) 456-7890
+        {site.phone.display}
       </a>
-      <a href="mailto:info@sonidodj.mx" class="footer__link footer__link--contact">
+      <a href={site.email.href} class="footer__link footer__link--contact">
         <Icon name="mail" size={15} />
-        info@sonidodj.mx
+        {site.email.address}
       </a>
     </div>
 
     <div class="footer__social">
       <p class="footer__contact-title">{t.footer.socialLabel}</p>
       <div class="footer__social-links">
-        {socials.map((s) => (
+        {site.social.map((s) => (
           <a href={s.href} class="footer__social-link" aria-label={s.label} rel="noopener noreferrer" target="_blank">
-            <Icon name={s.icon} size={18} />
+            <Icon name={s.id} size={18} />
           </a>
         ))}
       </div>

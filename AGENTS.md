@@ -27,6 +27,9 @@ Astro 7 static site (no SSR adapter — keep it static) with a single Vue 3 isla
 
 i18n routing (`astro.config.mjs`): `defaultLocale: 'es'` with `prefixDefaultLocale: false`, so Spanish is served at `/`. English exists only in `strings.ts` — there is no `src/pages/en/` page yet. To ship English, add `src/pages/en/index.astro` passing `lang="en"`.
 
+### Business data — `src/config/site.ts`
+The brand name, site URL, phone, WhatsApp, e-mail and social links live in `src/config/site.ts`. Each value can be overridden with a `PUBLIC_*` variable in `.env` (documented in `.env.example`); a missing or blank variable falls back to the default in that file. Never hardcode these values in components: import `site` (e.g. `site.name`, `site.whatsapp.href`, `site.phone.display`). `strings.ts` uses `site.name` in its copy, the footer copyright year is computed at build time, and `astro.config.mjs` reads `PUBLIC_SITE_URL` for `site` (canonical URL, absolute OG images). Values are read at build time: restart `pnpm dev` / rebuild after editing `.env`.
+
 ### The cinematic intro (the core of the site)
 `src/components/home/IntroExperience.astro` renders a tall sticky `#inicio` section with 7 stacked scenes (entrance zoom → welcome → private party → quinceañera → wedding → corporate → brand reveal), plus particle/smoke atmosphere.
 

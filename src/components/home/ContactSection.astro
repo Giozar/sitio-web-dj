@@ -1,6 +1,7 @@
 ---
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
+import { site } from '../../config/site';
 import type { Lang } from '../../i18n/strings';
 import { getStrings } from '../../i18n/strings';
 
@@ -25,7 +26,7 @@ const f = c.form;
       <div class="divider-glow"></div>
 
       <a
-        href="https://wa.me/521234567890"
+        href={site.whatsapp.href}
         class="whatsapp-btn"
         target="_blank"
         rel="noopener noreferrer"
