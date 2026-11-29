@@ -81,12 +81,14 @@ export const strings = {
     about: {
       sectionLabel: 'Quiénes somos',
       title: 'No producimos eventos. Creamos experiencias.',
+      channelLabel: 'CH',
       desc: 'En Sonido DJ combinamos tecnología, música, iluminación y creatividad para transformar cada celebración en una experiencia memorable. Adaptamos cada producción a la personalidad, el estilo y las necesidades de cada cliente.',
       stats: [
-        { value: 50, suffix: '+', label: 'Eventos producidos' },
-        { value: 40, suffix: 'min', label: 'Dron para grabar' },
-        { value: 98, suffix: '%', label: 'Clientes satisfechos' },
-        { value: 7, suffix: '', label: 'Servicios disponibles' },
+        // max = full scale of the EQ bar: the bar fills value / max (e.g. 50 / 60 = 83%)
+        { value: 50, suffix: '+', label: 'Eventos producidos', max: 60 },
+        { value: 40, suffix: 'min', label: 'Dron para grabar', max: 45 },
+        { value: 98, suffix: '%', label: 'Clientes satisfechos', max: 100 },
+        { value: 7, suffix: '', label: 'Servicios disponibles', max: 7 },
       ],
     },
 
@@ -217,12 +219,13 @@ export const strings = {
     about: {
       sectionLabel: 'Who we are',
       title: 'We don\'t produce events. We create experiences.',
+      channelLabel: 'CH',
       desc: 'At Sonido DJ we combine technology, music, lighting and creativity to transform every celebration into an unforgettable experience. We adapt every production to the personality, style and needs of each client.',
       stats: [
-        { value: 500, suffix: '+', label: 'Events produced' },
-        { value: 10, suffix: '+', label: 'Years of experience' },
-        { value: 98, suffix: '%', label: 'Satisfied clients' },
-        { value: 7, suffix: '', label: 'Available services' },
+        { value: 500, suffix: '+', label: 'Events produced', max: 600 },
+        { value: 10, suffix: '+', label: 'Years of experience', max: 12 },
+        { value: 98, suffix: '%', label: 'Satisfied clients', max: 100 },
+        { value: 7, suffix: '', label: 'Available services', max: 7 },
       ],
     },
     packages: {

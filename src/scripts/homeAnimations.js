@@ -351,12 +351,47 @@ function initHomeAnimations() {
       // Set initial state for batch targets
       gsap.set('.reveal-on-enter', { autoAlpha: 0, y: 32 });
 
-      // ── Animated counters (enter-viewport once) ────────────
+      // ── Stats as EQ channels: counter + LED bars (enter-viewport once) ──
+      // The markup ships the real number and bars at their level (no-JS and
+      // reduced-motion show that); here they start at 0, rise together, then
+      // the bars keep bouncing below the peak marker (= the real value).
       const stats = document.querySelectorAll('.stat[data-count]');
+      const channels = []; // { tweens, live }
+      let bouncesActive = false;
+      const syncBounces = () => channels.forEach((ch) => {
+        ch.tweens.forEach((tw) => (bouncesActive && ch.live ? tw.play() : tw.pause()));
+      });
       stats.forEach((stat) => {
         const target = parseInt(stat.getAttribute('data-count') || '0', 10);
+        const level = parseFloat(stat.getAttribute('data-level') || '0');
+        const segments = parseInt(stat.getAttribute('data-segments') || '18', 10);
         const valueEl = stat.querySelector('.stat__value');
+        const bars = Array.from(stat.querySelectorAll('.stat__bar'));
         if (!valueEl) return;
+
+        // Snap to whole LED segments so the meter steps like real hardware
+        const setFill = (bar, v) => {
+          bar.style.setProperty('--fill', String(Math.round(gsap.utils.clamp(0, 1, v) * segments) / segments));
+        };
+        const meters = bars.map(() => ({ v: 0 }));
+        valueEl.textContent = '0';
+        bars.forEach((bar) => setFill(bar, 0));
+
+        // Live bounce per bar (L/R differ); created paused here so the
+        // matchMedia context reverts it
+        const channel = { tweens: [], live: false };
+        channels.push(channel);
+        bars.forEach((bar, j) => {
+          channel.tweens.push(gsap.to(meters[j], {
+            v: () => level * gsap.utils.random(0.72, 1),
+            duration: () => gsap.utils.random(0.16, 0.38),
+            ease: 'power1.inOut',
+            repeat: -1,
+            repeatRefresh: true,
+            paused: true,
+            onUpdate: () => setFill(bar, meters[j].v),
+          }));
+        });
 
         ScrollTrigger.create({
           trigger: stat,
@@ -374,9 +409,37 @@ function initHomeAnimations() {
                 valueEl.textContent = target.toString();
               },
             });
+            bars.forEach((bar, j) => {
+              gsap.to(meters[j], {
+                v: level,
+                duration: 1.6,
+                delay: j * 0.06,
+                ease: 'power3.out',
+                onUpdate: () => setFill(bar, meters[j].v),
+                onComplete: () => {
+                  if (j !== bars.length - 1) return;
+                  channel.live = true;
+                  syncBounces();
+                },
+              });
+            });
           },
         });
       });
+
+      // Bounce only while the stats are on screen
+      const statsWrap = document.querySelector('.about-section__stats');
+      if (statsWrap && channels.length) {
+        ScrollTrigger.create({
+          trigger: statsWrap,
+          start: 'top bottom',
+          end: 'bottom top',
+          onToggle: (self) => {
+            bouncesActive = self.isActive;
+            syncBounces();
+          },
+        });
+      }
 
       // Cleanup function returned to matchMedia (called automatically on revert)
       return () => {

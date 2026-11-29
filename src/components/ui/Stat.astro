@@ -1,38 +1,73 @@
 ---
+/**
+ * One stat rendered as a graphic-EQ channel: the number and label are the
+ * readable data; the stereo LED bars are decoration whose height is
+ * value / max (the data's "percentage").
+ *
+ * Without JS (or with reduced motion) the bars sit still at that level.
+ * homeAnimations.js counts the number up, raises the bars to the level and
+ * then keeps them bouncing under the peak marker like a live meter.
+ */
 interface Props {
   value: number;
   suffix: string;
   label: string;
+  max: number;
+  /** Channel tag above the strip, e.g. "CH 01" (decorative) */
+  channelLabel: string;
+  channel: number;
 }
 
-const { value, suffix, label } = Astro.props;
+const SEGMENTS = 18;
+
+const { value, suffix, label, max, channelLabel, channel } = Astro.props;
+// Snap down to whole LED segments so the peak marker lines up with a segment
+// top and only a true 100% lights the last one (98% stays one short)
+const level = Math.floor(Math.min(1, Math.max(0, value / max)) * SEGMENTS + 1e-9) / SEGMENTS;
 ---
 
-<div class="stat" data-count={value} data-suffix={suffix}>
-  <span class="stat__number" aria-live="polite">
-    <span class="stat__value">0</span><span class="stat__suffix">{suffix}</span>
+<div class="stat" data-count={value} data-level={level} data-segments={SEGMENTS} style={`--level: ${level}; --segments: ${SEGMENTS}`}>
+  <span class="stat__channel" aria-hidden="true">{channelLabel} {String(channel).padStart(2, '0')}</span>
+  <span class="stat__number">
+    <span class="stat__value">{value}</span><span class="stat__suffix">{suffix}</span>
   </span>
+  <div class="stat__meter" aria-hidden="true">
+    <span class="stat__bar"></span>
+    <span class="stat__bar"></span>
+    <span class="stat__peak"></span>
+  </div>
   <span class="stat__label">{label}</span>
 </div>
 
 <style>
 .stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
+  --seg-gap: 3px;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: center;
+  gap: var(--space-3);
   text-align: center;
+  min-width: 0;
+}
+
+.stat__channel {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-white-40);
+  font-variant-numeric: tabular-nums;
 }
 
 .stat__number {
   font-family: var(--font-display);
-  font-size: var(--text-4xl);
+  font-size: var(--text-3xl);
   font-weight: 700;
   color: var(--color-white);
   display: flex;
   align-items: baseline;
   gap: 2px;
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .stat__suffix {
@@ -40,14 +75,100 @@ const { value, suffix, label } = Astro.props;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  font-size: 0.7em;
+  font-size: 0.6em;
+}
+
+/* ── LED meter ─────────────────────────────────────── */
+.stat__meter {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: min(100%, 4.5rem);
+  height: clamp(9rem, 20vw, 15rem);
+  /* Faint reflection on the "floor" instead of a box around the meter */
+  -webkit-box-reflect: below 6px linear-gradient(transparent 72%, rgba(0, 0, 0, 0.2));
+  margin-bottom: var(--space-8);
+}
+
+/* Each bar = two layers of the same VU gradient cut into LED segments:
+   an unlit ghost (::before) and the lit part (::after), clipped to --fill */
+.stat__bar {
+  --fill: var(--level);
+  position: relative;
+}
+
+.stat__bar::before,
+.stat__bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: linear-gradient(
+    to top,
+    var(--color-blue-neon) 0%,
+    var(--color-blue-electric) 22%,
+    var(--color-purple-mid) 48%,
+    var(--color-pink-neon) 78%,
+    var(--color-candle) 100%
+  );
+  -webkit-mask: repeating-linear-gradient(
+    to top,
+    #000 0 calc(100% / var(--segments) - var(--seg-gap)),
+    transparent calc(100% / var(--segments) - var(--seg-gap)) calc(100% / var(--segments))
+  );
+  mask: repeating-linear-gradient(
+    to top,
+    #000 0 calc(100% / var(--segments) - var(--seg-gap)),
+    transparent calc(100% / var(--segments) - var(--seg-gap)) calc(100% / var(--segments))
+  );
+}
+
+.stat__bar::before {
+  opacity: 0.1;
+}
+
+.stat__bar::after {
+  clip-path: inset(calc((1 - var(--fill)) * 100%) 0 0 0);
+  filter: drop-shadow(0 0 6px rgba(255, 0, 200, 0.45));
+}
+
+/* Peak marker = the real value; the bars bounce below it */
+.stat__peak {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: calc(var(--level) * 100% - var(--seg-gap) - 2px);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-white);
+  box-shadow: 0 0 8px var(--color-pink-neon), 0 0 16px rgba(255, 0, 200, 0.5);
 }
 
 .stat__label {
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   color: var(--color-white-70);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 12ch;
+  text-wrap: balance;
+}
+
+@media (max-width: 600px) {
+  .stat {
+    --seg-gap: 2px;
+    gap: var(--space-2);
+  }
+
+  .stat__number {
+    font-size: var(--text-2xl);
+  }
+
+  .stat__label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.03em;
+  }
 }
 </style>

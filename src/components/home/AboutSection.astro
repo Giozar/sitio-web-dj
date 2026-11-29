@@ -14,6 +14,9 @@ const a = t.about;
 
 <section id="nosotros" class="about-section section">
   <div class="about-section__bg" aria-hidden="true">
+    <!-- The mixer's floor shockwaves, fading out as they reach this section -->
+    <div class="about-section__wave about-section__wave--1"></div>
+    <div class="about-section__wave about-section__wave--2"></div>
     <div class="about-section__glow about-section__glow--1"></div>
     <div class="about-section__glow about-section__glow--2"></div>
   </div>
@@ -27,8 +30,15 @@ const a = t.about;
     </div>
 
     <div class="about-section__stats reveal-on-enter">
-      {a.stats.map((stat) => (
-        <Stat value={stat.value} suffix={stat.suffix} label={stat.label} />
+      {a.stats.map((stat, i) => (
+        <Stat
+          value={stat.value}
+          suffix={stat.suffix}
+          label={stat.label}
+          max={stat.max}
+          channelLabel={a.channelLabel}
+          channel={i + 1}
+        />
       ))}
     </div>
   </div>
@@ -38,7 +48,32 @@ const a = t.about;
 .about-section {
   position: relative;
   overflow: hidden;
-  background: var(--color-black-rich);
+  /* Starts on the mixer's exact black so there is no seam, then warms up */
+  background: linear-gradient(180deg, var(--color-black) 0%, var(--color-black-rich) 35%);
+}
+
+.about-section__wave {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(to bottom, #000 45%, transparent 100%);
+  mask: linear-gradient(to bottom, #000 45%, transparent 100%);
+}
+
+.about-section__wave--1 {
+  width: 110vmax;
+  height: 38vmax;
+  border: 1px solid rgba(155, 48, 255, 0.22);
+  box-shadow: 0 0 40px rgba(155, 48, 255, 0.12);
+}
+
+.about-section__wave--2 {
+  width: 160vmax;
+  height: 56vmax;
+  border: 1px solid rgba(255, 0, 200, 0.12);
 }
 
 .about-section__bg {
@@ -86,12 +121,9 @@ const a = t.about;
 
 .about-section__stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-10);
-  background: var(--gradient-card);
-  border: var(--border-glass);
-  border-radius: var(--radius-xl);
-  padding: var(--space-10);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* No panel: the channels stand straight on the section, like light on stage */
+  gap: var(--space-4);
 }
 
 @media (max-width: 900px) {
@@ -99,18 +131,11 @@ const a = t.about;
     grid-template-columns: 1fr;
     gap: var(--space-10);
   }
-
-  .about-section__stats {
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-6);
-    padding: var(--space-8);
-  }
 }
 
 @media (max-width: 600px) {
   .about-section__stats {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-8);
+    gap: var(--space-2);
   }
 }
 </style>
