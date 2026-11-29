@@ -316,7 +316,9 @@ const ACCENTS = [
 .case__booklet {
   display: flex;
   flex-direction: column;
-  padding: 8cqi 8cqi 6cqi;
+  /* Label + tracklist + close sit as one block in the vertical centre */
+  justify-content: center;
+  padding: 7cqi 8cqi;
   color: var(--color-white-90);
   background:
     linear-gradient(to bottom, color-mix(in srgb, var(--accent-a) 14%, transparent), transparent 40%),
@@ -711,7 +713,7 @@ const ACCENTS = [
 
 .case__close {
   align-self: flex-start;
-  margin-top: auto;
+  margin-top: 5cqi;
   padding: 2cqi 0;
   border: 0;
   background: none;
