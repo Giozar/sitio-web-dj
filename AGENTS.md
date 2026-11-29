@@ -67,7 +67,7 @@ The brand name, site URL, phone, WhatsApp, e-mail and social links live in `src/
 Global CSS only (no Tailwind/CSS modules). `src/styles/variables.css` defines all design tokens as CSS custom properties (neon purple/pink/blue palette, gradients, glows, glass surfaces, `clamp()`-based fluid typography, `--nav-height`). Use these tokens rather than literal values. Loaded order in `MainLayout`: `global.css` then `animations.css`; `variables.css` is imported by `global.css`.
 
 ### Layouts & components
-- `src/layouts/MainLayout.astro` — `<head>` with full SEO (canonical, hreflang, OpenGraph/Twitter, `LocalBusiness` JSON-LD), hero image preloads, skip link, `ClientRouter`. `Layout.astro` is the unused Astro starter default.
+- `src/layouts/MainLayout.astro` — `<head>` via `src/components/seo/SeoHead.astro` (all SEO tags, icons, JSON-LD; configured in `src/config/seo.ts` with `PUBLIC_SEO_*` / `PUBLIC_BUSINESS_*` env vars, see `docs/sections/07-seo.md`), hero image preloads, skip link, `ClientRouter`. `@astrojs/sitemap` + `src/pages/manifest.json.ts` / `robots.txt.ts` generate the sitemap, manifest and robots. `Layout.astro` is the unused Astro starter default.
 - `src/components/home/*` — page sections. `src/components/ui/*` — reusable bits (Button, Stat as an EQ channel, Icon). `src/components/layout/*` — Navbar, Footer, FloatingWhatsApp, and `MobileMenu.vue` (the only Vue island).
 - Section anchor IDs are Spanish (`#inicio`, `#servicios`, `#nosotros`, `#paquetes`, `#contacto`) and are referenced by both nav links and ScrollTriggers — renaming one requires updating both.
 

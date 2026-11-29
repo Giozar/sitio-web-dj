@@ -15,6 +15,7 @@ Sitio de una sola página para **Sonido DJ** (producción de eventos: sonido, DJ
 | Estilos | CSS global + `<style>` con scope por componente | Tokens en `variables.css`; sin Tailwind |
 | Tipografía | Fontsource: Playfair Display (display), Manrope (texto) | |
 | Navegación | `ClientRouter` de Astro (View Transitions) | Obliga a limpiar animaciones entre navegaciones |
+| SEO | `@astrojs/sitemap` + endpoints `manifest.json` / `robots.txt` | Ver `docs/sections/07-seo.md` |
 | Gestor | **pnpm**, Node ≥ 22.22 | |
 
 Comandos: `pnpm dev` (localhost:4321), `pnpm build`, `pnpm preview`, `pnpm astro check` (única verificación; no hay tests ni linter).
@@ -27,16 +28,21 @@ astro.config.mjs          Astro: i18n, `site` (lee PUBLIC_SITE_URL de .env)
 docs/                     Esta documentación
 public/assets/
   images/avif/            Imágenes de la intro (AVIF)
+  images/og/og-image.jpg  Imagen para compartir en redes (1200×630)
   audio/*.m4a             Sonidos de la mezcladora + CREDITS.md (licencias CC0)
+public/favicon.svg|ico, public/icons/   Iconos de la marca (ver 07-seo.md)
 src/
   config/site.ts          Datos del negocio (nombre, teléfono, WhatsApp, correo, redes, URL)
+  config/seo.ts           Configuración SEO por categorías (env)
   i18n/strings.ts         TODOS los textos visibles (es / en)
-  layouts/MainLayout.astro  <head>, SEO, JSON-LD, ClientRouter
+  layouts/MainLayout.astro  <head> (con SeoHead), ClientRouter
+  pages/manifest.json.ts  /manifest.json      pages/robots.txt.ts  /robots.txt
   pages/index.astro       Compone la página y carga homeAnimations.js
   components/
     home/                 Una sección por archivo (Intro, Mixer, About, Packages, Contact)
     layout/               Navbar, MobileMenu.vue, Footer, FloatingWhatsApp
     ui/                   Button, Icon, Stat (canal de ecualizador)
+    seo/SeoHead.astro     Todas las etiquetas SEO del <head>
   scripts/
     homeAnimations.js     Orquestador único de animaciones (GSAP + matchMedia)
     mascot/               Mascota DJ 3D del inicio (heroMascot.js, mascotScene.js)
@@ -72,6 +78,7 @@ Los IDs de sección están en español y los usan los enlaces del menú y los Sc
 | Qué | Dónde | Notas |
 |---|---|---|
 | Textos visibles | `src/i18n/strings.ts` | `getStrings(lang)`. El tipo se deriva de `es`: mantener `es` y `en` con la misma forma. Solo se construye la página en español (`/`); para inglés crear `src/pages/en/index.astro` con `lang="en"` |
+| SEO (metadatos, redes, JSON-LD, iconos, CSP) | `src/config/seo.ts` | Variables `PUBLIC_SEO_*` y `PUBLIC_BUSINESS_*`; detalle en `docs/sections/07-seo.md` |
 | Datos del negocio | `src/config/site.ts` | Cada valor se puede sobrescribir con `PUBLIC_*` en `.env`; si falta o está vacío usa el valor por defecto. Se lee en build: reiniciar `pnpm dev` tras editar `.env`. Ver tabla en `.env.example` |
 | Diseño | `src/styles/variables.css` | Colores (`--color-*`), degradados, glows, tipografía fluida (`--text-*` con `clamp`), espacios (`--space-*`), `--nav-height`, z-index, `--color-whatsapp` |
 | Orden de servicios / paquetes | `strings.ts` | Varias tablas dependen del orden (ver cada sección) |

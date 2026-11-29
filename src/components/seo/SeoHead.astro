@@ -1,0 +1,158 @@
+---
+/**
+ * Every SEO / browser tag of the <head>, grouped like the project's SEO
+ * template (docs/seo.md). Values come from src/config/seo.ts (env-overridable)
+ * and src/config/site.ts; copy defaults from strings.ts.
+ * Documentation: docs/sections/07-seo.md.
+ */
+import type { Lang } from '../../i18n/strings';
+import { getStrings } from '../../i18n/strings';
+import { site } from '../../config/site';
+import { seo, absolute } from '../../config/seo';
+
+interface Props {
+  lang?: Lang;
+  /** Page-specific overrides (optional) */
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const { lang = 'es', title, description, image } = Astro.props;
+const t = getStrings(lang);
+const isDefaultLocale = lang === 'es';
+
+// ── Resolve values: page prop → env (default locale) → strings ──
+const pageTitle = title ?? ((isDefaultLocale && seo.general.title) || t.seo.title);
+const pageDesc = description ?? ((isDefaultLocale && seo.general.description) || t.seo.description);
+const ogTitle = (isDefaultLocale && seo.openGraph.title) || t.seo.ogTitle;
+const ogDesc = (isDefaultLocale && seo.openGraph.description) || pageDesc;
+const ogImage = image ? absolute(image) : seo.openGraph.image;
+const twTitle = (isDefaultLocale && seo.twitter.title) || ogTitle;
+const twDesc = (isDefaultLocale && seo.twitter.description) || ogDesc;
+const twImage = image ? absolute(image) : seo.twitter.image;
+const locale = isDefaultLocale ? seo.openGraph.locale : 'en_US';
+const language = isDefaultLocale ? seo.general.language : 'en';
+
+// Canonical without trailing slash (home = the bare domain)
+const canonical = absolute(Astro.url.pathname).replace(/\/$/, '');
+
+// ── Structured data (schema.org) ──
+const b = seo.business;
+const address = {
+  '@type': 'PostalAddress',
+  ...(b.street && { streetAddress: b.street }),
+  ...(b.city && { addressLocality: b.city }),
+  ...(b.region && { addressRegion: b.region }),
+  ...(b.postalCode && { postalCode: b.postalCode }),
+  addressCountry: b.country,
+};
+const localBusiness = {
+  '@type': b.type,
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  description: b.description,
+  url: site.url,
+  telephone: `+${site.whatsapp.number}`,
+  email: site.email.address,
+  image: seo.openGraph.image,
+  logo: absolute(seo.icons.png512),
+  priceRange: b.priceRange,
+  address,
+  ...(b.latitude && b.longitude && {
+    geo: { '@type': 'GeoCoordinates', latitude: Number(b.latitude), longitude: Number(b.longitude) },
+  }),
+  ...(b.areaServed.length && { areaServed: b.areaServed.map((name) => ({ '@type': 'Place', name })) }),
+  ...(b.openingHours.length && { openingHours: b.openingHours }),
+  ...(site.socialUrls.length && { sameAs: site.socialUrls }),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios de producción de eventos',
+    itemListElement: b.services.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+  },
+};
+const webSite = {
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  url: site.url,
+  name: site.name,
+  inLanguage: language,
+  publisher: { '@id': `${site.url}/#business` },
+};
+const schema = { '@context': 'https://schema.org', '@graph': [localBusiness, webSite] };
+
+const showCsp = import.meta.env.PROD && seo.security.csp.toLowerCase() !== 'none';
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="manifest" href="/manifest.json" />
+
+<!-- Preconexión con servidores externos / CDN (PUBLIC_SEO_PRECONNECT) -->
+{seo.performance.preconnect.map((origin) => <link rel="preconnect" href={origin} crossorigin />)}
+
+<!-- Seguridad y políticas (la CSP solo en producción: el modo dev necesita HMR) -->
+{showCsp && <meta http-equiv="Content-Security-Policy" content={seo.security.csp} />}
+<meta name="referrer" content={seo.security.referrer} />
+
+<!-- Iconos del sitio -->
+<link rel="icon" type="image/svg+xml" href={seo.icons.svg} />
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href={seo.icons.ico} />
+<link rel="icon" type="image/png" sizes="16x16" href={seo.icons.png16} />
+<link rel="icon" type="image/png" sizes="32x32" href={seo.icons.png32} />
+<link rel="apple-touch-icon" sizes="180x180" href={seo.icons.appleTouch} />
+
+<!-- Información general -->
+<title>{pageTitle}</title>
+<meta name="description" content={pageDesc} />
+<meta name="author" content={seo.general.author} />
+{seo.general.keywords.length > 0 && <meta name="keywords" content={seo.general.keywords.join(', ')} />}
+<meta name="language" content={language} />
+<meta name="robots" content={seo.general.robots} />
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang={language} href={canonical} />
+<link rel="alternate" hreflang="x-default" href={canonical} />
+
+<!-- Nombre del sitio (al instalarlo o fijarlo) -->
+<meta name="apple-mobile-web-app-title" content={seo.general.appName} />
+<meta name="application-name" content={seo.general.appName} />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+<!-- Color del tema del navegador -->
+<meta name="theme-color" media="(prefers-color-scheme: light)" content={seo.theme.colorLight} />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content={seo.theme.colorDark} />
+<meta name="color-scheme" content="dark" />
+
+<!-- Open Graph (Facebook, WhatsApp, LinkedIn…) -->
+<meta property="og:type" content={seo.openGraph.type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={locale} />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={ogDesc} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:secure_url" content={ogImage} />
+<meta property="og:image:alt" content={seo.openGraph.imageAlt} />
+{!image && seo.openGraph.imageWidth && <meta property="og:image:width" content={seo.openGraph.imageWidth} />}
+{!image && seo.openGraph.imageHeight && <meta property="og:image:height" content={seo.openGraph.imageHeight} />}
+{seo.openGraph.facebookAppId && <meta property="fb:app_id" content={seo.openGraph.facebookAppId} />}
+
+<!-- X / Twitter Cards -->
+<meta name="twitter:card" content={seo.twitter.card} />
+<meta name="twitter:title" content={twTitle} />
+<meta name="twitter:description" content={twDesc} />
+<meta name="twitter:image" content={twImage} />
+<meta name="twitter:image:alt" content={seo.openGraph.imageAlt} />
+{seo.twitter.site && <meta name="twitter:site" content={seo.twitter.site} />}
+
+<!-- Verificación de buscadores (solo si están configuradas) -->
+{seo.verification.google && <meta name="google-site-verification" content={seo.verification.google} />}
+{seo.verification.bing && <meta name="msvalidate.01" content={seo.verification.bing} />}
+{seo.verification.yandex && <meta name="yandex-verification" content={seo.verification.yandex} />}
+{seo.verification.facebookDomain && <meta name="facebook-domain-verification" content={seo.verification.facebookDomain} />}
+
+<!-- Datos estructurados (schema.org: LocalBusiness + WebSite) -->
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

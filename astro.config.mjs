@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import vue from '@astrojs/vue';
+import sitemap from '@astrojs/sitemap';
 import { readFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
 
@@ -17,7 +18,8 @@ const siteUrl = (process.env.PUBLIC_SITE_URL || fileEnv.PUBLIC_SITE_URL || '').t
 
 export default defineConfig({
   site: siteUrl,
-  integrations: [vue()],
+  // sitemap → /sitemap-index.xml (uses `site`); docs/sections/07-seo.md
+  integrations: [vue(), sitemap()],
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en'],

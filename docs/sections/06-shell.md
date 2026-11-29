@@ -4,7 +4,7 @@
 
 | Archivo | Contenido |
 |---|---|
-| `src/layouts/MainLayout.astro` | `<head>`: SEO, Open Graph/Twitter, `hreflang`, JSON-LD `LocalBusiness`, precarga del hero, skip link, `ClientRouter` |
+| `src/layouts/MainLayout.astro` | `<head>` (incluye `<SeoHead>`), precarga del hero, skip link, `ClientRouter` |
 | `src/components/layout/Navbar.astro` | Barra fija: marca, enlaces, botón de cotizar |
 | `src/components/layout/MobileMenu.vue` | Menú móvil (única isla Vue, `client:*`) |
 | `src/components/layout/Footer.astro` | Marca, enlaces, teléfono, correo, redes |
@@ -12,12 +12,9 @@
 | `src/config/site.ts` | Datos que usan todos los anteriores |
 | `astro.config.mjs` | `site` (dominio) desde `PUBLIC_SITE_URL` |
 
-## MainLayout (SEO)
+## MainLayout
 
-- **URLs:** la canónica y las imágenes de Open Graph/Twitter se construyen con `site.url`, porque las redes exigen URLs absolutas.
-- **Datos para Google:** el JSON-LD se arma como objeto en el frontmatter (`schema`) con nombre, URL, teléfono, correo y redes (`site.socialUrls`), y se imprime con `set:html`.
-- **Textos de SEO:** `strings.ts` → `seo`.
-- **Imagen OG por defecto:** `/assets/images/avif/prototipo.avif` (prop `ogImage`).
+Envuelve cada página: incluye `<SeoHead>` (todas las etiquetas SEO, iconos y JSON-LD; ver [07-seo.md](07-seo.md)), precarga las imágenes del hero, el skip link y el `ClientRouter`. Props opcionales por página: `title`, `description`, `ogImage`.
 
 ## Navbar
 
