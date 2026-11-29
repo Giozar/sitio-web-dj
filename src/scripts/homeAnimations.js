@@ -338,6 +338,11 @@ function initHomeAnimations() {
         });
       }
 
+      // ── #nosotros: background depth (smoke sinks, sound wave rises) ──
+      const aboutST = { trigger: '#nosotros', start: 'top bottom', end: 'bottom top', scrub: true };
+      gsap.fromTo('.about-section__smoke-layer', { yPercent: -12 }, { yPercent: 18, ease: 'none', scrollTrigger: aboutST });
+      gsap.fromTo('.about-section__sound', { yPercent: 30 }, { yPercent: -30, ease: 'none', scrollTrigger: { ...aboutST } });
+
       // Per gsap-scrolltrigger: use ScrollTrigger.batch() for reveal-on-enter elements
       ScrollTrigger.batch('.reveal-on-enter', {
         start: 'top 88%',

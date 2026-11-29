@@ -181,14 +181,17 @@ export function initPackagesCarousel() {
     end: 'top 15%',
     onUpdate: (self) => {
       entry = self.progress;
+      section.style.setProperty('--entry', entry.toFixed(3));
       render();
     },
     onLeave: () => {
       entry = 1;
+      section.style.setProperty('--entry', '1');
       render();
     },
   });
   entry = entryST.progress;
+  section.style.setProperty('--entry', entry.toFixed(3));
 
   // Light animations only run while the stage is on screen
   const liveST = ScrollTrigger.create({
@@ -299,5 +302,6 @@ export function initPackagesCarousel() {
     section.classList.remove('is-enhanced', 'is-live', 'has-open');
     section.style.removeProperty('--stage-a');
     section.style.removeProperty('--stage-b');
+    section.style.removeProperty('--entry');
   };
 }
