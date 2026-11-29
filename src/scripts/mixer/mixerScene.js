@@ -67,8 +67,9 @@ export function createMixerScene(canvas, { mobile = false } = {}) {
     powerPreference: 'high-performance',
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  // Neutral keeps the neon saturated (ACES washed bright colours to white)
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 0.85;
   renderer.setClearColor(C.black, 1);
 
   const scene = new THREE.Scene();
@@ -78,7 +79,7 @@ export function createMixerScene(canvas, { mobile = false } = {}) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
   scene.environment = envRT.texture;
-  scene.environmentIntensity = 0.35;
+  scene.environmentIntensity = 0.2;
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
   camera.position.set(0, 2.6, 9.5);
@@ -92,8 +93,8 @@ export function createMixerScene(canvas, { mobile = false } = {}) {
   };
 
   // ── Lights ────────────────────────────────────────────────
-  const hemi = new THREE.HemisphereLight(0x8a6cff, 0x030007, 0.35);
-  const key = new THREE.DirectionalLight(0xffffff, 1.6);
+  const hemi = new THREE.HemisphereLight(0x8a6cff, 0x030007, 0.25);
+  const key = new THREE.DirectionalLight(0xffffff, 1.1);
   key.position.set(2, 6, 5);
   const rimA = new THREE.PointLight(C.purple, 30, 14, 1.6);
   rimA.position.set(-4, 2.5, -2.5);
@@ -250,7 +251,7 @@ export function createMixerScene(canvas, { mobile = false } = {}) {
         float fx = fract(vUv.x * bars);
         float h = 0.12 + 0.8 * uLevel * abs(sin(uTime * (1.6 + mod(i, 5.0) * 0.55) + i * 1.7));
         float on = step(vUv.y, h) * step(0.18, fx) * step(fx, 0.82) * step(0.35, fract(vUv.y * 14.0));
-        vec3 col = mix(uColorA, uColorB, vUv.y) * on * (0.6 + uLevel * 1.6);
+        vec3 col = mix(uColorA, uColorB, vUv.y) * on * (0.5 + uLevel * 0.7);
         col += vec3(0.02, 0.0, 0.04);
         gl_FragColor = vec4(col, 1.0);
         #include <colorspace_fragment>
@@ -322,7 +323,7 @@ export function createMixerScene(canvas, { mobile = false } = {}) {
       speed: 0.08 + Math.random() * 0.18,
       phase: Math.random() * Math.PI * 2,
       spin: (Math.random() - 0.5) * 0.1,
-      alpha: 0.18 + Math.random() * 0.22,
+      alpha: 0.07 + Math.random() * 0.1,
     };
     scene.add(sp);
     smoke.push(sp);
@@ -377,7 +378,7 @@ export function createMixerScene(canvas, { mobile = false } = {}) {
         float a = smoothstep(0.5, 0.0, d);
         a *= a;
         vec3 col = mix(uColorA, uColorB, step(0.5, vSeed));
-        gl_FragColor = vec4(col * 1.8, a * vAlpha);
+        gl_FragColor = vec4(col * 1.1, a * vAlpha);
         #include <colorspace_fragment>
       }
     `,
@@ -420,8 +421,8 @@ export function createMixerScene(canvas, { mobile = false } = {}) {
         varying vec3 vV;
         void main() {
           float facing = pow(abs(dot(vN, vV)), 2.0);
-          float a = pow(1.0 - vH, 1.6) * facing * uLevel * 0.55;
-          gl_FragColor = vec4(uColor * 1.6, a);
+          float a = pow(1.0 - vH, 1.6) * facing * uLevel * 0.35;
+          gl_FragColor = vec4(uColor, a);
           #include <colorspace_fragment>
         }
       `,
@@ -485,7 +486,7 @@ export function createMixerScene(canvas, { mobile = false } = {}) {
         float sq = step(max(q.x, q.y), 0.36);
         vec3 col = mix(uColorA, uColorB, vX);
         float a = sq * uLevel * (0.08 + vB);
-        gl_FragColor = vec4(col * 1.4, a);
+        gl_FragColor = vec4(col, a * 0.8);
         #include <colorspace_fragment>
       }
     `,
@@ -503,7 +504,7 @@ export function createMixerScene(canvas, { mobile = false } = {}) {
   if (!mobile) {
     composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.85, 0.55, 0.2);
+    bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.45, 0.4, 0.55);
     composer.addPass(bloom);
     composer.addPass(new OutputPass());
   }
@@ -587,7 +588,7 @@ export function createMixerScene(canvas, { mobile = false } = {}) {
     // Pads light on the beat
     for (let i = 0; i < 16; i++) {
       const on = ((beat + i * 3) % 8 < 2 ? 1 : 0.12) * (0.3 + 0.7 * energy) + state.pulse * 0.6;
-      padColor.copy(i % 2 ? colB : colA).multiplyScalar(Math.min(1.6, on * 1.4));
+      padColor.copy(i % 2 ? colB : colA).multiplyScalar(Math.min(1, on));
       pads.setColorAt(i, padColor);
     }
     pads.instanceColor.needsUpdate = true;
@@ -598,7 +599,7 @@ export function createMixerScene(canvas, { mobile = false } = {}) {
       for (let k = 0; k < VU_SEGS; k++) {
         const t = k / (VU_SEGS - 1);
         const lit = t <= lvl ? 1 : 0.06;
-        padColor.setHex(t > 0.8 ? C.pink : t > 0.5 ? C.purpleMid : C.blue).multiplyScalar(lit * 1.3);
+        padColor.setHex(t > 0.8 ? C.pink : t > 0.5 ? C.purpleMid : C.blue).multiplyScalar(lit * 0.9);
         vu.setColorAt(c * VU_SEGS + k, padColor);
       }
     }
@@ -611,26 +612,26 @@ export function createMixerScene(canvas, { mobile = false } = {}) {
     screenMat.uniforms.uColorB.value.copy(colB);
 
     // LED rings around the jog wheels
-    matRingA.color.copy(colA).multiplyScalar(0.6 + kick * 0.8);
-    matRingB.color.copy(colB).multiplyScalar(0.6 + kick * 0.8);
+    matRingA.color.copy(colA).multiplyScalar(0.5 + kick * 0.4);
+    matRingB.color.copy(colB).multiplyScalar(0.5 + kick * 0.4);
 
     // Lights
     rimA.color.copy(colA);
     rimB.color.copy(colB);
-    rimA.intensity = 22 + kick * 18 + state.pulse * 30;
-    rimB.intensity = 22 + kick * 18 + state.pulse * 30;
-    warm.intensity = lvWarm * 45;
-    hemi.intensity = 0.3 + lvWarm * 0.25;
+    rimA.intensity = 14 + kick * 8 + state.pulse * 14;
+    rimB.intensity = 14 + kick * 8 + state.pulse * 14;
+    warm.intensity = lvWarm * 28;
+    hemi.intensity = 0.22 + lvWarm * 0.15;
 
     // Floor glow
     floorGlowMat.color.copy(colA).lerp(tmpCol.setHex(C.candle), lvWarm * 0.6);
-    floorGlowMat.opacity = (0.35 + kick * 0.25 + state.pulse * 0.4) * intro;
+    floorGlowMat.opacity = (0.2 + kick * 0.12 + state.pulse * 0.2) * intro;
 
     // Shockwave rings on the beat
     rings.forEach((r, i) => {
       const ph = (beatPhase * 0.5 + i / 3) % 1;
       r.scale.setScalar(1.5 + ph * 5.5);
-      r.material.opacity = (1 - ph) * (lvRings * 0.7 + state.pulse * 0.5) * intro;
+      r.material.opacity = (1 - ph) * (lvRings * 0.45 + state.pulse * 0.3) * intro;
       r.material.color.copy(i % 2 ? colB : colA);
     });
 
@@ -641,7 +642,8 @@ export function createMixerScene(canvas, { mobile = false } = {}) {
       sp.position.y = u.base.y + Math.sin(time * u.speed * 0.7 + u.phase) * 0.3;
       sp.material.rotation += u.spin * dt;
       sp.material.opacity = u.alpha * lvSmoke * (0.6 + intro * 0.4);
-      sp.material.color.copy(colA).lerp(tmpCol.setHex(0xffffff), 0.35);
+      // Tinted, never whitened: a white tint turned the smoke into a milky veil
+      sp.material.color.copy(colA).multiplyScalar(0.7);
     });
 
     // Particles
@@ -665,7 +667,7 @@ export function createMixerScene(canvas, { mobile = false } = {}) {
     lMat.uniforms.uColorB.value.copy(colA);
 
     if (composer) {
-      bloom.strength = 0.75 + kick * 0.25 + state.pulse * 0.4;
+      bloom.strength = 0.45 + kick * 0.1 + state.pulse * 0.2;
       composer.render(dt);
     } else {
       renderer.render(scene, camera);

@@ -8,7 +8,7 @@
 const BASE = '/assets/audio/';
 
 // Same order as strings.services.items (see public/assets/audio/CREDITS.md)
-export const SERVICE_SOUNDS = ['scratch', 'pad', 'drop', 'glitch', 'riser', 'sweep', 'airhorn'];
+export const SERVICE_SOUNDS = ['warmth', 'pad', 'pluck', 'shimmer', 'riser', 'sweep', 'cheer'];
 
 export function createMixerAudio() {
   let ctx = null;
