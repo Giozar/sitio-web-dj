@@ -89,6 +89,8 @@ const s = t.scene;
 
     <!-- Scene 1: Content -->
     <div class="scene-content scene-content--s1" id="scene-content-s1">
+      <!-- Original 3D DJ mascot (src/scripts/mascot), decorative -->
+      <canvas class="scene-mascot" aria-hidden="true"></canvas>
       <p class="scene-tag scene-tag--scroll">{s.s1.sub}</p>
       <h1 class="scene-headline scene-headline--s1">{s.s1.tagline}</h1>
     </div>
@@ -537,6 +539,22 @@ const s = t.scene;
   visibility: visible;
 }
 
+.scene-mascot {
+  display: block;
+  width: clamp(120px, 22vh, 230px);
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: var(--space-2);
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity 1.2s ease, translate 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene-mascot.is-ready {
+  opacity: 1;
+  translate: 0 0;
+}
+
 .scene-tag {
   font-family: var(--font-sans);
   font-size: var(--text-xs);
@@ -848,6 +866,10 @@ const s = t.scene;
   .scene-content--s6::before {
     background: radial-gradient(ellipse 95% 42% at 50% 22%,
       rgba(5,3,15,0.92) 0%, rgba(5,3,15,0.55) 50%, rgba(5,3,15,0) 80%);
+  }
+
+  .scene-mascot {
+    width: clamp(110px, 18vh, 170px);
   }
 
   /* Shorten hero line length so it stays away from the edges */

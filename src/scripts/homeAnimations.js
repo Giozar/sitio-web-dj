@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initMixerExperience } from './mixer/mixerExperience.js';
 import { initPackagesCarousel } from './packages/packagesCarousel.js';
+import { initHeroMascot } from './mascot/heroMascot.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -82,6 +83,9 @@ function initHomeAnimations() {
       gsap.set([s2Content, s3Content, s4Content, s5Content, s6Content, s7Content], { autoAlpha: 0 });
       gsap.set([s3People, s4People, s5People, s6People], { autoAlpha: 0 });
 
+      // ── Hero DJ mascot (3D, lazy-loaded after page load) ──
+      const mascot = initHeroMascot();
+
       // ── Floating loops on people (GPU transforms only) ────
       // Per gsap-performance: animate transform only, reuse animations
       const peopleImgs = [
@@ -118,6 +122,9 @@ function initHomeAnimations() {
             const revealed = self.progress >= 0.85;
             if (navbar) navbar.classList.toggle('is-visible', revealed);
             if (fabWhatsapp) fabWhatsapp.classList.toggle('is-visible', revealed);
+
+            // The mascot only renders while the first scene is visible
+            mascot.setActive(self.progress < 0.1);
 
             // s7 pointer events
             if (s7Content) {
@@ -451,6 +458,7 @@ function initHomeAnimations() {
 
       // Cleanup function returned to matchMedia (called automatically on revert)
       return () => {
+        mascot.cleanup();
         cleanupMixer();
         cleanupPackages();
         ScrollTrigger.getAll().forEach(st => st.kill());
