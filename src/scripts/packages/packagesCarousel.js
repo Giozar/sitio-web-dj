@@ -18,6 +18,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 const STACK_MQ = '(max-width: 768px), (orientation: portrait)';
 
 const smoother = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+const smooth = (t) => t * t * (3 - 2 * t);
+
+// Share of each package's scroll where the deck rests (each side). Short on
+// purpose: the deck should follow the scroll, and snapping settles it.
+const REST = 0.1;
 const clamp01 = gsap.utils.clamp(0, 1);
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -27,7 +32,7 @@ function toDeckPosition(p, count) {
   const q = Math.min(last, Math.max(0, p - 0.5));
   if (q >= last) return last;
   const i = Math.floor(q);
-  return i + smoother(clamp01((q - i - 0.3) / 0.4));
+  return i + smooth(clamp01((q - i - REST) / (1 - REST * 2)));
 }
 
 /** Resting pose for depth k in the deck (x/y in % of the case size). */
@@ -160,7 +165,20 @@ export function initPackagesCarousel() {
   // ── Scrubbed deck ──
   const proxy = { p: 0 };
   const tl = gsap.timeline({
-    scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: 1 },
+    scrollTrigger: {
+      trigger: section,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.7,
+      // When the scroll stops, glide to the nearest package (or the edges, so
+      // leaving the section is never fought)
+      snap: {
+        snapTo: [0, ...cases.map((_, i) => (i + 0.5) / count), 1],
+        duration: { min: 0.3, max: 0.7 },
+        delay: 0.08,
+        ease: 'power2.inOut',
+      },
+    },
   });
   tl.to(proxy, {
     p: count,
