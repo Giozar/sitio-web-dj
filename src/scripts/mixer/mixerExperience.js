@@ -198,23 +198,75 @@ export function initMixerExperience({ mobile = false } = {}) {
   };
   ticks.forEach((t) => t.addEventListener('click', onTickClick));
 
-  // ── Sound toggle (audio needs this user gesture) ──
+  // ── Sound: ON by default ──
+  // Browsers only start audio after a user gesture (click, tap, key; scroll
+  // does not count). So "on" means: the toggle shows on, and the audio engine
+  // unlocks on the first gesture anywhere on the page. Turning it off is
+  // remembered for the next visit.
+  const SOUND_KEY = 'sonido-dj:sound';
+  const readPref = () => {
+    try {
+      return localStorage.getItem(SOUND_KEY);
+    } catch {
+      return null;
+    }
+  };
+  const savePref = (v) => {
+    try {
+      localStorage.setItem(SOUND_KEY, v);
+    } catch {
+      /* private mode: just don't remember */
+    }
+  };
+  let wantSound = readPref() !== 'off';
+
+  function showSound(on) {
+    if (!soundBtn) return;
+    soundBtn.setAttribute('aria-pressed', String(on));
+    if (soundLabel) soundLabel.textContent = (on ? soundBtn.dataset.labelOn : soundBtn.dataset.labelOff) ?? '';
+  }
+
+  async function unlockAudio({ playNow = false } = {}) {
+    const ok = await audio.enable();
+    if (!ok || disposed || !wantSound) return;
+    // Only sound off if the mixer is on screen (not for a click in the intro)
+    if (playNow || visibilityST.isActive) {
+      audio.play(Math.max(0, active));
+      scene?.pulse();
+    }
+  }
+
+  const GESTURES = ['pointerdown', 'keydown', 'touchend'];
+  const onFirstGesture = (e) => {
+    // The toggle handles its own click
+    if (soundBtn && e.target instanceof Node && soundBtn.contains(e.target)) return;
+    removeGestureListeners();
+    if (wantSound) unlockAudio();
+  };
+  const removeGestureListeners = () => {
+    GESTURES.forEach((t) => document.removeEventListener(t, onFirstGesture, true));
+  };
+  if (wantSound) {
+    showSound(true);
+    GESTURES.forEach((t) => document.addEventListener(t, onFirstGesture, { capture: true, passive: true }));
+  }
+
   const onSoundClick = async () => {
     if (!soundBtn) return;
-    if (audio.enabled) {
+    if (wantSound) {
+      wantSound = false;
+      savePref('off');
       audio.disable();
-      soundBtn.setAttribute('aria-pressed', 'false');
-      if (soundLabel) soundLabel.textContent = soundBtn.dataset.labelOff ?? '';
+      showSound(false);
       return;
     }
+    wantSound = true;
+    savePref('on');
+    removeGestureListeners();
+    showSound(true);
     soundBtn.setAttribute('aria-busy', 'true');
-    const ok = await audio.enable();
+    await unlockAudio({ playNow: true });
     soundBtn.removeAttribute('aria-busy');
-    if (!ok || disposed) return;
-    soundBtn.setAttribute('aria-pressed', 'true');
-    if (soundLabel) soundLabel.textContent = soundBtn.dataset.labelOn ?? '';
-    audio.play(Math.max(0, active));
-    scene?.pulse();
   };
   soundBtn?.addEventListener('click', onSoundClick);
 
@@ -225,6 +277,7 @@ export function initMixerExperience({ mobile = false } = {}) {
     disposed = true;
     clearTimeout(soundTimer);
     soundBtn?.removeEventListener('click', onSoundClick);
+    removeGestureListeners();
     ticks.forEach((t) => t.removeEventListener('click', onTickClick));
     tl.scrollTrigger?.kill();
     tl.kill();

@@ -99,6 +99,15 @@ const ACCENTS = [
                     <span>{p.volumeLabel} {pad(i + 1)}</span>
                   </div>
                   <span class="case__cover-num" aria-hidden="true">{pad(i + 1)}</span>
+                  <!-- Subtle "open me" hint (front case, closed, at rest) -->
+                  <span class="case__open-hint" aria-hidden="true">
+                    <svg class="case__open-icon" viewBox="0 0 16 16" focusable="false">
+                      <circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M6.4 5.2v5.6L11 8z" fill="currentColor" />
+                    </svg>
+                    <span class="case__open-text case__open-text--click">{p.openHintClick}</span>
+                    <span class="case__open-text case__open-text--tap">{p.openHintTap}</span>
+                  </span>
                   <div class="case__cover-body">
                     <h3 class="case__name">{pkg.name}</h3>
                     <p class="case__tagline">{pkg.tagline}</p>
@@ -274,6 +283,87 @@ const ACCENTS = [
   margin-top: auto;
 }
 
+/* "Click to see what's inside": a pill centred just under the cover's top row
+   (which always stays visible). Shows on the front case while it rests
+   closed; hides while the deck moves. See packagesCarousel.js. */
+.case__open-hint {
+  display: none;
+}
+
+.cases.is-enhanced .case__open-hint {
+  position: absolute;
+  top: calc(8cqi + 1.55rem);
+  left: 50%;
+  translate: -50% -4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.6em 1.15em 0.6em 0.85em;
+  border-radius: 999px;
+  background: rgba(5, 3, 15, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 6px 18px rgba(0, 0, 0, 0.35);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-white);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease, translate 0.35s ease;
+}
+
+.cases.is-enhanced:not(.is-moving) .case.is-front:not(.is-open) .case__open-hint {
+  opacity: 1;
+  translate: -50% 0;
+  transition-delay: 0.25s;
+  animation: case-hint-glow 2.2s ease-in-out 0.6s infinite;
+}
+
+.case__open-icon {
+  width: 1.35em;
+  height: 1.35em;
+  flex-shrink: 0;
+  color: var(--color-pink-neon);
+  filter: drop-shadow(0 0 4px rgba(255, 0, 200, 0.6));
+}
+
+/* A soft breathing outline instead of a busy ping */
+@keyframes case-hint-glow {
+  0%, 100% { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 6px 18px rgba(0, 0, 0, 0.35); }
+  50% { box-shadow: inset 0 0 0 1px rgba(255, 0, 200, 0.7), 0 0 18px rgba(255, 0, 200, 0.35); }
+}
+
+/* After the first open the hint stays, but stops breathing */
+.cases.has-opened .case.is-front .case__open-hint {
+  animation: none;
+}
+
+/* Small covers (phones): a touch smaller so it never touches the edges */
+@container (max-width: 260px) {
+  .cases.is-enhanced .case__open-hint {
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    padding: 0.55em 0.95em 0.55em 0.7em;
+  }
+}
+
+/* Mouse vs touch wording */
+.case__open-text--tap {
+  display: none;
+}
+
+@media (hover: none) {
+  .case__open-text--click {
+    display: none;
+  }
+
+  .case__open-text--tap {
+    display: inline;
+  }
+}
+
 .case__name {
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 10.5cqi, 3.25rem);
@@ -287,18 +377,20 @@ const ACCENTS = [
   font-size: clamp(0.78rem, 4cqi, 1.125rem);
   line-height: 1.5;
   color: var(--color-white-70);
-  max-width: 30ch;
+  /* Leaves the right side to the sticker on small covers */
+  max-width: min(30ch, 78%);
   margin: 0;
 }
 
 /* Round shrink-wrap sticker on the featured package */
 .case__sticker {
   position: absolute;
-  top: 16cqi;
+  /* Below the top row and the "open" hint, even on small covers */
+  top: calc(8cqi + 3.7rem);
   right: 6cqi;
   display: grid;
   place-items: center;
-  width: 24cqi;
+  width: 22cqi;
   aspect-ratio: 1;
   padding: 3cqi;
   border-radius: 50%;

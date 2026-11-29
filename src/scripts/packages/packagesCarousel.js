@@ -145,6 +145,7 @@ export function initPackagesCarousel() {
   function setActive(i) {
     if (i === active) return;
     active = i;
+    cases.forEach((c, j) => c.classList.toggle('is-front', j === i));
     if (currentEl) currentEl.textContent = String(i + 1).padStart(2, '0');
     // Stage lights take the front package's colours (transitioned in CSS)
     section.style.setProperty('--stage-a', cases[i].style.getPropertyValue('--accent-a'));
@@ -158,6 +159,7 @@ export function initPackagesCarousel() {
   function open(i) {
     if (openIndex !== -1 && openIndex !== i) close(openIndex);
     openIndex = i;
+    section.classList.add('has-opened');
     measure();
     cases[i].classList.add('is-open');
     section.classList.add('has-open');
@@ -204,6 +206,8 @@ export function initPackagesCarousel() {
       // Scrolling on without clicking closes the case and keeps shuffling
       if (openIndex !== -1 && Math.abs(s - openIndex) > 0.06) close(openIndex);
       setActive(Math.round(s));
+      // The "open me" hint only shows while the deck is at rest
+      section.classList.toggle('is-moving', Math.abs(s - Math.round(s)) > 0.02);
       render();
     },
   });
@@ -336,7 +340,8 @@ export function initPackagesCarousel() {
     entryST.kill();
     liveST.kill();
     gsap.set(cases, { clearProps: 'transform,zIndex,--open,--dim' });
-    cases.forEach((c) => c.classList.remove('is-open'));
+    cases.forEach((c) => c.classList.remove('is-open', 'is-front'));
+    section.classList.remove('is-moving', 'has-opened');
     toggles.forEach((t) => t?.setAttribute('aria-expanded', 'false'));
     [...toggles, ...closers, nav].forEach((el) => el && (el.hidden = true));
     insides.flat().forEach((el) => (el.inert = false));

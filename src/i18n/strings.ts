@@ -108,6 +108,8 @@ export const strings = {
       prevLabel: 'Paquete anterior',
       nextLabel: 'Paquete siguiente',
       hint: 'Toca la caja para abrirla. Desliza o sigue bajando para cambiar de paquete.',
+      openHintClick: 'Clic para ver el contenido',
+      openHintTap: 'Toca para ver el contenido',
       interestMessage: 'Hola, me interesa el paquete {name}.',
       items: [
         {
@@ -251,6 +253,8 @@ export const strings = {
       prevLabel: 'Previous package',
       nextLabel: 'Next package',
       hint: 'Tap the case to open it. Swipe or keep scrolling to switch packages.',
+      openHintClick: 'Click to see what\'s inside',
+      openHintTap: 'Tap to see what\'s inside',
       interestMessage: 'Hi, I am interested in the {name} package.',
       items: [
         { name: 'Essential', tagline: 'Everything you need to get started.', features: ['Professional sound system', 'DJ service', 'Basic lighting', 'Technical support'], cta: 'Request info', recommended: false },
