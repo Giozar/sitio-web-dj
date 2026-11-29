@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { initMixerExperience } from './mixer/mixerExperience.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,7 +29,7 @@ function initHomeAnimations() {
       isDesktop: '(min-width: 769px)',
     },
     (context) => {
-      const { reduceMotion } = context.conditions;
+      const { reduceMotion, isMobile } = context.conditions;
       const navbar = document.getElementById('navbar');
       const fabWhatsapp = document.getElementById('floating-whatsapp');
 
@@ -282,6 +283,10 @@ function initHomeAnimations() {
           'brand'
         );
 
+      // ── #servicios: scroll-driven 3D mixer (lazy-loads Three.js) ──
+      // Created before the triggers below so they measure the tall layout.
+      const cleanupMixer = initMixerExperience({ mobile: Boolean(isMobile) });
+
       // ── Navbar: more opaque after scrolling past hero ─────
       ScrollTrigger.create({
         trigger: '#servicios',
@@ -350,6 +355,7 @@ function initHomeAnimations() {
 
       // Cleanup function returned to matchMedia (called automatically on revert)
       return () => {
+        cleanupMixer();
         ScrollTrigger.getAll().forEach(st => st.kill());
       };
     }

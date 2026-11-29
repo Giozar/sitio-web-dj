@@ -62,6 +62,10 @@ export const strings = {
     services: {
       sectionLabel: 'Lo que ofrecemos',
       title: 'Todo lo que tu evento necesita.',
+      soundOn: 'Apagar sonido',
+      soundOff: 'Activar sonido',
+      soundHint: 'Cada giro de la mezcladora tiene su propio efecto de sonido.',
+      counterLabel: 'Servicio',
       items: [
         { title: 'Sonido profesional y DJ', desc: 'Equipos de alta fidelidad y DJs con experiencia para mantener la energía en el nivel exacto que tu evento merece.' },
         { title: 'Iluminación ambiental', desc: 'Diseño de luz que transforma cualquier espacio en una atmósfera única, elegante y memorable.' },
@@ -196,6 +200,10 @@ export const strings = {
     services: {
       sectionLabel: 'What we offer',
       title: 'Everything your event needs.',
+      soundOn: 'Turn sound off',
+      soundOff: 'Turn sound on',
+      soundHint: 'Every turn of the mixer has its own sound effect.',
+      counterLabel: 'Service',
       items: [
         { title: 'Professional sound & DJ', desc: 'High-fidelity equipment and experienced DJs to keep the energy at exactly the right level.' },
         { title: 'Ambient lighting', desc: 'Light design that transforms any space into a unique, elegant and memorable atmosphere.' },

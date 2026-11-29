@@ -38,6 +38,14 @@ i18n routing (`astro.config.mjs`): `defaultLocale: 'es'` with `prefixDefaultLoca
 - `ScrollTrigger.batch('.reveal-on-enter', …)` handles section reveals; `.stat[data-count]` elements get animated counters.
 - **Astro View Transitions cleanup is critical**: the `ClientRouter` is active, so the script reverts `matchMedia` and kills all ScrollTriggers on `astro:before-swap` and re-inits on `astro:page-load`. When touching animation init/teardown, keep this lifecycle intact or animations leak across navigations.
 
+### The 3D mixer (`#servicios`)
+`src/components/home/MixerExperience.astro` replaces the old services card grid: a tall section with a sticky stage where a procedural Three.js DJ mixer makes **one full turn per service** as you scroll, each service with its own atmosphere and an optional DJ sound.
+- `src/scripts/mixer/mixerExperience.js` — controller, called from `homeAnimations.js` inside the `matchMedia` callback (not in reduced motion) and cleaned up through its returned function. One scrubbed timeline drives `p` (0 → 7), remapped to a service position `s` (0 → 6) with a resting plateau per service. It also handles the panels, channel ticks and sound toggle.
+- `src/scripts/mixer/mixerScene.js` — the scene (mixer built from geometry, no model files), smoke sprites, GPU particles, beams, LED wall, shockwave rings and bloom (desktop only). It is **lazy-loaded** via dynamic `import()` one viewport before the section and only renders while on screen. Per-service effect levels, palettes and tilts live in the `LEVELS` / `PALETTE` / `TILT` tables at the top: edit those to retune a service.
+- `src/scripts/mixer/mixerAudio.js` — Web Audio one-shots. Sound is **off by default** and only starts from the toggle click (browsers block audio on scroll). The files are `public/assets/audio/*.m4a`, mapped by index to `services.items`. Sources and licences are in `public/assets/audio/CREDITS.md` (all CC0).
+- Progressive enhancement: the markup is a static, readable list; JS adds `.is-enhanced` for the 3D layout. With no JS, reduced motion, no WebGL or a scene error it stays a list.
+- The 7 services, the 7 sounds and the 7 rows of each table must stay in the same order.
+
 ### Styling — design tokens
 Global CSS only (no Tailwind/CSS modules). `src/styles/variables.css` defines all design tokens as CSS custom properties (neon purple/pink/blue palette, gradients, glows, glass surfaces, `clamp()`-based fluid typography, `--nav-height`). Use these tokens rather than literal values. Loaded order in `MainLayout`: `global.css` then `animations.css`; `variables.css` is imported by `global.css`.
 
