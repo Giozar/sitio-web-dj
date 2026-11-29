@@ -92,6 +92,15 @@ const s = t.scene;
     <div class="scene-content scene-content--s1" id="scene-content-s1">
       <!-- Original 3D DJ mascot (src/scripts/mascot), decorative -->
       <canvas class="scene-mascot" aria-hidden="true"></canvas>
+      <!-- Brand nameplate under the mascot: LED dot-matrix like its visor -->
+      <p class="scene-brand">
+        <span class="scene-brand__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="scene-brand__name">
+          <span class="scene-brand__text">{site.name}</span>
+          <span class="scene-brand__glow" aria-hidden="true">{site.name}</span>
+        </span>
+        <span class="scene-brand__eq scene-brand__eq--right" aria-hidden="true"><i></i><i></i><i></i></span>
+      </p>
       <p class="scene-tag scene-tag--scroll">{s.s1.sub}</p>
       <h1 class="scene-headline scene-headline--s1">{s.s1.tagline}</h1>
     </div>
@@ -558,6 +567,105 @@ const s = t.scene;
   translate: 0 0;
 }
 
+.scene-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.6vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  animation: scene-brand-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+/* Soft dark halo (no edges) so the nameplate reads over the neon hall */
+.scene-brand::before {
+  content: '';
+  position: absolute;
+  inset: -1.1em -1.8em;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse closest-side,
+    rgba(5, 3, 15, 0.88) 0%,
+    rgba(5, 3, 15, 0.6) 55%,
+    rgba(5, 3, 15, 0) 100%
+  );
+}
+
+.scene-brand__name {
+  position: relative;
+  /* letter-spacing adds trailing space after the last letter: balance it */
+  margin-right: -0.3em;
+}
+
+/* Dot-matrix letters: bright, almost white LEDs (tinted pink → blue at the
+   ends) so they stand out from the pink/purple hall behind */
+.scene-brand__text {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(90deg, #ffc2f0, #ffffff 35%, #ffffff 65%, #bdefff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-mask: radial-gradient(circle, #000 64%, transparent 72%) 0 0 / 2.5px 2.5px;
+  mask: radial-gradient(circle, #000 64%, transparent 72%) 0 0 / 2.5px 2.5px;
+}
+
+/* Solid, blurred copy behind: the LEDs' light bleeding out, on the beat */
+.scene-brand__glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-pink-neon), var(--color-purple-mid) 50%, var(--color-blue-neon));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: blur(8px);
+  opacity: 0.7;
+  animation: scene-brand-beat 0.968s ease-out infinite;
+}
+
+/* Mini equalizers on both sides (the mascot's visor turns into one too) */
+.scene-brand__eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 0.9em;
+}
+
+.scene-brand__eq i {
+  width: 3px;
+  height: 100%;
+  border-radius: 1px;
+  background: linear-gradient(to top, var(--color-blue-neon), #ffffff);
+  box-shadow: 0 0 6px rgba(0, 195, 255, 0.7);
+  transform-origin: bottom;
+  animation: scene-brand-eq 0.484s ease-in-out infinite alternate;
+}
+
+.scene-brand__eq i:nth-child(2) { animation-delay: -0.16s; }
+.scene-brand__eq i:nth-child(3) { animation-delay: -0.32s; }
+.scene-brand__eq--right { transform: scaleX(-1); }
+
+@keyframes scene-brand-eq {
+  from { transform: scaleY(0.3); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes scene-brand-beat {
+  0% { opacity: 0.95; }
+  100% { opacity: 0.55; }
+}
+
+@keyframes scene-brand-in {
+  from { opacity: 0; letter-spacing: 0.6em; filter: blur(4px); }
+  to { opacity: 1; letter-spacing: 0.3em; filter: blur(0); }
+}
+
 .scene-tag {
   font-family: var(--font-sans);
   font-size: var(--text-xs);
@@ -917,6 +1025,11 @@ const s = t.scene;
     margin-bottom: 0;
   }
 
+  .scene-brand {
+    font-size: 0.85rem;
+    margin-bottom: var(--space-2);
+  }
+
   .scene-content--s1 {
     padding-bottom: 7vh;
   }
@@ -972,6 +1085,11 @@ const s = t.scene;
 @media (orientation: portrait) and (max-height: 700px) {
   .scene-mascot {
     width: clamp(84px, 16vh, 110px);
+  }
+
+  .scene-brand {
+    font-size: 0.95rem;
+    margin-bottom: var(--space-3);
   }
 
   .scene-content--s1 {
