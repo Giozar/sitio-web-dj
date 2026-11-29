@@ -15,6 +15,9 @@
   --color-blue-neon: #00c3ff;
   --color-candle: #ffd580;
   --color-candle-warm: #ffb347;
+  /* WhatsApp: its green kept recognisable, tuned to the neon palette */
+  --color-whatsapp: #2bff88;
+  --color-whatsapp-glow: rgba(43, 255, 136, 0.35);
   --color-white: #ffffff;
   --color-white-90: rgba(255, 255, 255, 0.9);
   --color-white-70: rgba(255, 255, 255, 0.7);

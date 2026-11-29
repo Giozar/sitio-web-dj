@@ -269,21 +269,33 @@ const f = c.form;
   gap: var(--space-3);
   padding: 0.85em 1.8em;
   border-radius: var(--radius-full);
-  background: #25d366;
-  color: #fff;
+  /* Dark neon button: WhatsApp reads from its icon and green, not a flat block */
+  background:
+    linear-gradient(135deg, rgba(43, 255, 136, 0.14), rgba(43, 255, 136, 0) 60%),
+    var(--color-violet-deep);
+  border: 1px solid rgba(43, 255, 136, 0.55);
+  color: var(--color-white);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: 700;
   text-decoration: none;
   margin-top: var(--space-8);
-  transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
-  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+  transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  box-shadow: 0 0 0 1px rgba(43, 255, 136, 0.08), 0 4px 24px var(--color-whatsapp-glow);
+}
+
+.whatsapp-btn svg {
+  color: var(--color-whatsapp);
+  filter: drop-shadow(0 0 6px var(--color-whatsapp-glow));
 }
 
 .whatsapp-btn:hover {
-  background: #1ebe5c;
+  background:
+    linear-gradient(135deg, rgba(43, 255, 136, 0.24), rgba(43, 255, 136, 0.04) 70%),
+    var(--color-violet-deep);
+  border-color: var(--color-whatsapp);
   transform: translateY(-2px);
-  box-shadow: 0 6px 28px rgba(37, 211, 102, 0.45);
+  box-shadow: 0 0 0 1px rgba(43, 255, 136, 0.2), 0 6px 32px rgba(43, 255, 136, 0.45);
 }
 
 /* Form */
