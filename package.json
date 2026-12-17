@@ -6,10 +6,10 @@
     "node": ">=22.22.0"
   },
   "scripts": {
-    "dev": "astro dev",
+    "astro": "astro",
     "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "dev": "astro dev",
+    "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -17,7 +17,9 @@
     "@fontsource-variable/manrope": "^5.2.8",
     "@fontsource-variable/playfair-display": "^5.2.8",
     "astro": "7.4.13",
+    "astro-sst": "3.1.4",
     "gsap": "^3.15.0",
+    "sst": "4.17.2",
     "three": "0.187.0",
     "vue": "^3.5.38"
   },
@@ -25,6 +27,7 @@
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.11",
     "@types/three": "^0.187.0",
+    "sst": "^4.17.2",
     "typescript": "^6.0.3"
   }
 }
