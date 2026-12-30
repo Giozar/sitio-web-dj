@@ -4,7 +4,7 @@ import vue from '@astrojs/vue';
 import sitemap from '@astrojs/sitemap';
 import { readFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
-
+import aws from 'astro-sst';
 // Same default as src/config/site.ts (PUBLIC_SITE_URL in .env overrides it).
 // The config runs before Vite loads .env, so read it here.
 /** @type {Record<string, string | undefined>} */
@@ -18,6 +18,8 @@ const siteUrl = (process.env.PUBLIC_SITE_URL || fileEnv.PUBLIC_SITE_URL || '').t
 
 export default defineConfig({
   site: siteUrl,
+  output: 'server',
+  adapter: aws(),
   // sitemap → /sitemap-index.xml (uses `site`); docs/sections/07-seo.md
   integrations: [vue(), sitemap()],
   i18n: {
