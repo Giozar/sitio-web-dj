@@ -25,6 +25,7 @@
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.11",
     "@types/three": "^0.187.0",
+    "sst": "^4.17.2",
     "typescript": "^6.0.3"
   }
 }
