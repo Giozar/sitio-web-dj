@@ -7,9 +7,14 @@ export default $config({
       removal: input?.stage === "production" ? "retain" : "remove",
       protect: ["production"].includes(input?.stage),
       home: "aws",
+      providers: {
+        aws: { region: "us-east-2" },
+      },
     };
   },
   async run() {
-    new sst.aws.Astro("MyWeb");
+    new sst.aws.Astro("MyWeb", {
+      domain: "sst-server.jhontrix.com",
+    });
   },
 });
